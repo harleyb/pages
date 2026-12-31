@@ -135,18 +135,23 @@
     </div>
     <div class="callout">
       <h3>How to read the list</h3>
-      <p>The options are ordered by <strong>flight time from Toronto</strong>. The three strongest fits are highlighted at the top of the page; the full list follows the same order.</p>
+      <p>The options are ordered by <strong>flight time from Toronto</strong>. The strongest fits are highlighted at the top of the page; the full list follows the same order.</p>
     </div>
   </section>
 
   <section id="start">
-    <h2>Start here — three strongest fits</h2>
-    <p class="lede">For a trip about design, contemporary art, walkable neighbourhoods and excellent food — with a good day trip in reach — these are the three that line up best.</p>
+    <h2>Start here — strongest fits</h2>
+    <p class="lede">For a trip about design, contemporary art, walkable neighbourhoods and excellent food — with a good day trip in reach — these are the ones that line up best.</p>
     <div class="grid cards3">
       <div class="box">
         <div class="label">Best fit · city · mild days</div>
         <div class="value">Mexico City</div>
         <div class="sub">Luis Barragán architecture, Kurimanzutto and Museo Jumex, Pujol and Contramar, walkable Roma/Condesa and Polanco, plus Teotihuacán or Xochimilco for a day out. The closest in spirit to a Kyoto or Copenhagen kind of trip.</div>
+      </div>
+      <div class="box">
+        <div class="label">Runner-up · Andean city · art and food</div>
+        <div class="value">Bogotá</div>
+        <div class="sub">Museo Botero, MAMBO, Museo del Oro, El Chato and Leo, and a walkable base in Chapinero. Mild weather, strong contemporary art and day trips to Zipaquirá and Monserrate.</div>
       </div>
       <div class="box">
         <div class="label">Tropical city · canal and old town</div>
@@ -195,7 +200,7 @@
 
   <section id="options-list">
     <h2>The full shortlist</h2>
-    <p class="lede">Four picks, ordered by flight time from Toronto. Each has a four-night shape you can lengthen or shorten.</p>
+    <p class="lede">Eight picks, ordered by flight time from Toronto. Each has a four-night shape you can lengthen or shorten.</p>
     <div id="destinations"></div>
   </section>
 
@@ -207,6 +212,10 @@
       <li><strong>Cartagena</strong> — early March is quiet; the bigger events and Holy Week run 21–28 March.</li>
       <li><strong>Mexico City</strong> — no major festival in early March; Holy Week is late March.</li>
       <li><strong>Panama City</strong> — nothing major found in early March.</li>
+      <li><strong>Mérida</strong> — Carnival is over by mid-February; early March is quiet and Easter week is late March.</li>
+      <li><strong>Curaçao</strong> — Carnival ends in February; early March is quiet.</li>
+      <li><strong>San José</strong> — no major city-wide event in early March.</li>
+      <li><strong>Bogotá</strong> — no major city-wide event found in early March.</li>
     </ul>
   </section>
 
@@ -321,6 +330,103 @@ const dests = [
     img:null,
     lat:8.9824, lng:-79.5199
   }
+  ,
+  {
+    id:8, city:"Mérida", country:"Mexico", code:"MID", vibe:"Colonial city · Maya culture",
+    yyz:270, yyzAirlines:"WestJet (4x/week), Air Canada (2x/week) — seasonal",
+    weather:"~28–32°C, warm to hot",
+    bestFor:"Maya history, architecture and food",
+    why:"The cultural capital of Yucatán: a walkable colonial centre, a strong regional food scene and Maya museums, with Uxmal, Chichén Itzá and cenotes within day-trip range. A compact, gentle first taste of Mexico beyond the beach.",
+    itinerary:[
+      "Arrive and settle near Plaza Grande. Walk Paseo de Montejo, then dinner at Huniik.",
+      "Gran Museo del Mundo Maya in the morning. MACAY in the afternoon. Dinner at Nol.",
+      "Day trip to Uxmal (about 1h15) or the cenotes around Santa Elena. Dinner at Manjar Blanco.",
+      "Museo Casa Montejo and the Centro Histórico, then a slow lunch at La Chaya Maya. Afternoon café.",
+      "Depart."
+    ],
+    stay3:"[The Diplomat Boutique Hotel](https://www.thediplomatmerida.com/) · [Hotel Hacienda Mérida](https://hotelhaciendamerida.com/) · [Coqui Coqui Mérida](http://www.coquicoqui.com/)",
+    stay4:"[Hacienda Xcanatun](https://www.angsana.com/mexico/hacienda-xcanatun) (25 min outside town)",
+    eat:"[Huniik](https://www.huniik.com/) · [Nol](https://linktr.ee/nol.restaurant) · [Manjar Blanco](https://www.google.com/maps/search/Manjar+Blanco+Merida) · [La Chaya Maya](https://lachayamaya.com/)",
+    art:"[MACAY](https://macay.org/) · [Gran Museo del Mundo Maya](https://www.granmuseodelmundomaya.com.mx/) · [Museo Casa Montejo](https://fomentoculturalbanamex.org/casaMontejo.html) · [Museo de la Ciudad de Mérida](https://sic.gob.mx/ficha.php?table=museo&table_id=410)",
+    relax:"Plazas and courtyards · Paseo de Montejo",
+    culture:"Uxmal · Chichén Itzá · cenotes",
+    safety:"Yucatán is one of Mexico's safest states. Standard city sense is enough: use authorised taxis or ride apps, agree fares first, and keep valuables out of sight on tours and in markets.",
+    link:"https://www.yucatan.travel/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Collage_Merida_Yucatan.jpg/960px-Collage_Merida_Yucatan.jpg",
+    lat:20.9674, lng:-89.5926
+  },
+  {
+    id:9, city:"Curaçao", country:"Curaçao", code:"CUR", vibe:"Caribbean · architecture · art",
+    yyz:305, yyzAirlines:"Air Canada, WestJet",
+    weather:"~29–30°C, warm and breezy",
+    bestFor:"Caribbean colour, architecture and beaches",
+    why:"Colourful Dutch-Caribbean Willemstad is a UNESCO site and easy to walk, with a growing contemporary art scene, a strong food scene and beaches a short ride away. A good option if the trip should feel more tropical after all.",
+    itinerary:[
+      "Arrive in Willemstad, settle in Pietermaai. Walk the Handelskade and Queen Emma Bridge at sunset. Dinner at Kome.",
+      "Museum Kurá Hulanda and historic Otrobanda. Lunch at Plasa Bieu. Dinner at Fort Nassau.",
+      "Landhuis Bloemhof and Instituto Buena Bista in the morning. Afternoon at the Curaçao Museum. Dinner at The Lemon Tree.",
+      "Beach day at Cas Abao or Mambo Beach. Sunset, then dinner at Ceviche 91.",
+      "Depart."
+    ],
+    stay3:"[Pietermaai Boutique Hotel](https://pietermaaiboutiquehotel.com/) · [BijBlauw](https://www.bijblauw.com/) · [Boutique Hotel 't Klooster](https://www.hotelklooster.com/) · [Avila Beach Hotel](https://www.avilabeachhotel.com/)",
+    stay4:"[Baoase Luxury Resort](https://baoase.com/)",
+    eat:"[Kome](https://komecuracao.com/) · [The Lemon Tree](https://thelemontreecuracao.com/) · [Fort Nassau](https://fortnassau.com/) · [Ceviche 91](https://www.91restaurants.com/)",
+    art:"[Landhuis Bloemhof](https://bloemhof.cw/) · [Instituto Buena Bista](https://institutobuenabista.com/) · [Museum Kurá Hulanda](https://kurahulandamuseum.com/) · [Het Curaçaosch Museum](https://hetcuracaosch.museum/)",
+    relax:"Pietermaai · beaches · hotel pools",
+    culture:"UNESCO Willemstad · Punda and Otrobanda",
+    safety:"Curaçao is a low-risk destination. Petty theft and car break-ins are the main issues; keep valuables out of sight, use licensed taxis or ride apps, and stay in the main Willemstad districts at night.",
+    link:"https://www.curacao.com/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Handelskade_in_Willemstad.jpg/960px-Handelskade_in_Willemstad.jpg",
+    lat:12.1224, lng:-68.8824
+  },
+  {
+    id:10, city:"San José", country:"Costa Rica", code:"SJO", vibe:"City · coffee · contemporary art",
+    yyz:335, yyzAirlines:"Air Canada, Porter",
+    weather:"~20–25°C, mild",
+    bestFor:"Contemporary art, coffee and nature day trips",
+    why:"Costa Rica's capital has a serious contemporary art scene, a coffee-driven food movement and easy access to volcanoes and rainforest. The city is not as beautiful as Mexico City or Willemstad, but it is a strong base for art, food and nature.",
+    itinerary:[
+      "Arrive and settle in Barrio Escalante. Walk the neighbourhood, then dinner at Restaurante Silvestre.",
+      "Museo de Arte y Diseño Contemporáneo (MADC) and TEOR/éTica in the morning. Lunch at Mercado Central. Dinner at Sikwa.",
+      "Day trip to Poás Volcano or La Paz Waterfall Gardens. Back in the city for dinner at Amana.",
+      "Museo de Arte Costarricense and the Museo Nacional. Afternoon at a coffee bar. Dinner at El Taller de Billy Sazón.",
+      "Depart."
+    ],
+    stay3:"[Hotel Grano de Oro](https://www.hotelgranodeoro.com/) · [Hotel Casa 69](https://hotelcasa69.com/) · [Hotel Fleur de Lys](http://www.hotelfleurdelys.com/)",
+    stay4:"[Finca Rosa Blanca](https://fincarosablanca.com/en/) (20 min from the airport)",
+    eat:"[Restaurante Silvestre](https://www.restaurantesilvestre.com/en) · [Sikwa](https://sikwacostaricarestaurant.com/en/restaurant-san-jose/) · [Amana](https://www.amanacr.com/) · [El Taller de Billy Sazón](https://www.google.com/maps/search/El+Taller+de+Billy+Sazon+San+Jose)",
+    art:"[MADC](https://www.madc.cr/) · [TEOR/éTica](https://teoretica.org/) · [Museo de Arte Costarricense](https://www.mac.go.cr/en) · [Museo Nacional de Costa Rica](https://museocostarica.go.cr/)",
+    relax:"Barrio Escalante cafés · hotel gardens",
+    culture:"Poás Volcano · La Paz Waterfall · coffee farms",
+    safety:"Costa Rica is generally low-risk, but petty theft is common and violent crime is rising. Avoid walking the city centre at night, use Uber or hotel-booked taxis, and don't leave valuables in cars.",
+    link:"https://www.visitcostarica.com/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/La_Sabana-Costa_Rica_2.JPG/960px-La_Sabana-Costa_Rica_2.JPG",
+    lat:9.9281, lng:-84.0907
+  },
+  {
+    id:11, city:"Bogotá", country:"Colombia", code:"BOG", vibe:"Andean city · art · food",
+    yyz:380, yyzAirlines:"Air Canada, Avianca",
+    weather:"~14–20°C, mild and cool",
+    bestFor:"Art, food and urban architecture",
+    why:"A large, cultured Andean city with a serious contemporary art scene, a food scene led by El Chato and Leo, and striking architecture from Rogelio Salmona to La Candelaria. The weather stays mild, and Chapinero is a comfortable, walkable base.",
+    itinerary:[
+      "Arrive and settle in Chapinero or La Candelaria. Lunch at a neighbourhood café. Dinner at El Chato.",
+      "Museo Botero and the Museo del Oro in the morning. Afternoon at MAMBO. Dinner at Leo.",
+      "Monserrate and La Candelaria. Lunch at Afluente. Dinner at Humo Negro.",
+      "Day trip to the Zipaquirá salt cathedral (about 1h30). Afternoon at MAMU. Dinner in Chapinero.",
+      "Depart."
+    ],
+    stay3:"[The Click Clack Hotel](https://www.clickclackhotel.com/en/hotels/colombia/bogota/clickclackbogota/) · [Hotel B3 Virrey](https://www.hotelb3virrey.com/) · [Hotel Casa Medina](https://www.fourseasons.com/casamedina/)",
+    stay4:"[Four Seasons Hotel Casa Medina](https://www.fourseasons.com/casamedina/) · [JW Marriott Hotel Bogotá](https://www.marriott.com/en-us/hotels/bogjw-jw-marriott-hotel-bogota/overview/)",
+    eat:"[El Chato](https://www.elchato.co/index-en.html) · [Leo](https://restauranteleo.com/) · [Afluente](https://www.afluenterestaurante.com/) · [Humo Negro](https://humonegrobog.com/)",
+    art:"[MAMBO](https://mambogota.com/) · [Museo Botero](https://www.banrepcultural.org/museo-botero) · [Museo del Oro](https://www.banrepcultural.org/museo-del-oro) · [MAMU](https://www.banrepcultural.org/mamu)",
+    relax:"Chapinero cafés · Simón Bolívar Park",
+    culture:"Monserrate · La Candelaria · Zipaquirá",
+    safety:"Bogotá is a big city with street crime: keep phones and jewellery out of sight, stick to Chapinero, Zona G and La Candelaria by day, and use Uber or hotel taxis. The altitude (2,600 m) can tire you on day one — take it slowly.",
+    link:"https://www.colombia.travel/en/bogota",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Bogota%2C_Colombia_%2836668708290%29.jpg/960px-Bogota%2C_Colombia_%2836668708290%29.jpg",
+    lat:4.7110, lng:-74.0721
+  }
 ];
 
 const fmt = m => Math.floor(m/60)+"h"+String(m%60).padStart(2,'0');
@@ -356,7 +462,11 @@ const bases = {
   3:"Old San Juan · Condado",
   4:"Roma / Condesa · Polanco",
   5:"Walled city · Getsemaní",
-  7:"Casco Viejo"
+  7:"Casco Viejo",
+  8:"Centro Histórico · Paseo de Montejo",
+  9:"Pietermaai · Willemstad",
+  10:"Barrio Escalante · Barrio Amón",
+  11:"Chapinero · La Candelaria"
 };
 function linkify(t){
   return t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m,txt,url)=>`<a href="${url}" target="_blank" rel="noopener">${txt}</a>`);
