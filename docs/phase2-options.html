@@ -117,6 +117,7 @@
     <a href="#map-section">Map</a>
     <a href="#compare">Compare</a>
     <a href="#options-list">The options</a>
+    <a href="#timing">Timing</a>
     <a href="#next">Next steps</a>
   </div>
 </nav>
@@ -196,6 +197,20 @@
     <h2>The full shortlist</h2>
     <p class="lede">Seven picks, ordered by flight time from Toronto. Each has a four-night shape you can lengthen or shorten.</p>
     <div id="destinations"></div>
+  </section>
+
+  <section id="timing">
+    <h2>Timing notes — early March 2027</h2>
+    <p class="lede">A quick check on what is happening in each city when the trip would likely land.</p>
+    <ul class="plain">
+      <li><strong>Miami</strong> — March is Spring Break season in South Beach, with the second and third weekends the busiest. The Miami Open runs 14–28 March and Ultra 26–28 March. Early March misses the peak but still feels busy.</li>
+      <li><strong>New Orleans</strong> — Mardi Gras falls on 9 February 2027, so early March is calm. St. Joseph's night is on 6 March and the Book Festival is 11–14 March.</li>
+      <li><strong>Los Angeles</strong> — quiet until mid-March. LA Fashion Week is 13 March, with a few concerts and sports fixtures.</li>
+      <li><strong>San Juan</strong> — no major festival in early March. Circo Fest is 13–14 March and Cirque du Soleil runs through 28 March.</li>
+      <li><strong>Cartagena</strong> — early March is quiet; the bigger events and Holy Week run 21–28 March.</li>
+      <li><strong>Mexico City</strong> — no major festival in early March; Holy Week is late March.</li>
+      <li><strong>Panama City</strong> — nothing major found in early March.</li>
+    </ul>
   </section>
 
   <section id="next">
@@ -405,6 +420,15 @@ document.querySelectorAll('#tbl th').forEach(th=>{
   });
 });
 
+const bases = {
+  1:"French Quarter · Warehouse District",
+  2:"South Beach · Design District",
+  3:"Old San Juan · Condado",
+  4:"Roma / Condesa · Polanco",
+  5:"Walled city · Getsemaní",
+  6:"Santa Monica · Beverly Hills",
+  7:"Casco Viejo"
+};
 function destHTML(d){
   return `<article class="dest" id="dest-${d.id}">
     <div class="photo">${d.img ? `<img src="${d.img}" alt="${d.city}" loading="lazy">` : `<div class="nophoto">${d.city}<br><span style="font-weight:400;font-size:14px">${d.vibe}</span></div>`}</div>
@@ -415,6 +439,7 @@ function destHTML(d){
         <span class="fact"><b>${fmt(d.yyz)}</b> from Toronto</span>
         <span class="fact">${d.weather}</span>
         <span class="fact">${d.code}</span>
+        <span class="fact">Base: ${bases[d.id]}</span>
       </div>
       <p class="why">${d.why}</p>
       <div class="cols">
