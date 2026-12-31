@@ -73,13 +73,19 @@
            align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:600}
   .footnote{font-size:13.5px;color:var(--muted)}
   .cal-wrap{overflow-x:auto}
-  .cal{display:grid;grid-template-columns:repeat(7,minmax(88px,1fr));gap:4px;min-width:680px}
-  .cal .dow{font-size:11px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em}
-  .cal .day{min-height:82px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px;font-size:12px}
-  .cal .day.blank{background:transparent;border-color:transparent}
-  .cal .day .num{color:var(--muted);font-size:11px;font-weight:700}
-  .cev{display:block;margin-top:2px;padding:2px 4px;border-radius:4px;font-size:10.5px;line-height:1.25;color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal{min-width:700px;display:flex;flex-direction:column;gap:6px}
   .cal-month{font-size:14px;font-weight:700;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .cal-dows{display:grid;grid-template-columns:repeat(7,minmax(88px,1fr));gap:4px}
+  .cal-dows span{font-size:11px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em}
+  .cal-week{position:relative}
+  .cal-days{display:grid;grid-template-columns:repeat(7,minmax(88px,1fr));gap:4px;height:100%}
+  .cal-day{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px;font-size:12px}
+  .cal-day.out{opacity:.35;background:transparent}
+  .cal-day .num{color:var(--muted);font-size:11px;font-weight:700}
+  .cal-bars{position:absolute;inset:0;pointer-events:none}
+  .bar{position:absolute;height:17px;line-height:17px;border-radius:4px;font-size:10.5px;color:#fff;
+       text-decoration:none;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+       pointer-events:auto;box-shadow:0 1px 2px rgba(0,0,0,.18)}
   ol.steps{padding-left:20px}
   ol.steps li{margin-bottom:8px}
   @media(max-width:760px){
@@ -212,7 +218,7 @@
 
   <section id="calendar">
     <h2>Availability calendar</h2>
-    <p class="lede">Every window priced so far, by check-in date. Each entry links to the recommendation section; hover for the resort, number of nights and exact total. "Sun" is Sunscape Puerto Vallarta.</p>
+    <p class="lede">Every priced window shown across the evenings it covers. Bars run from check-in to check-out; hover for the resort, number of nights and exact total. "Sun" is Sunscape Puerto Vallarta.</p>
     <div class="legend" id="cal-legend"></div>
     <div id="cal-grid" class="cal-wrap"></div>
     <p class="footnote">To update: edit the <code>AVAILABILITY</code> array in the page source and re-publish. The calendar redraws from it.</p>
@@ -518,25 +524,62 @@ function renderCalendar(){
   const host = document.getElementById('cal-grid');
   host.innerHTML = '';
   const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const shortMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const DAY = 86400000;
+  function iso(d){ return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`; }
+  function addDays(isoStr,n){ const d=new Date(isoStr+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d; }
+  function niceDate(isoStr){ const d=new Date(isoStr+'T00:00:00Z'); return `${d.getUTCDate()} ${shortMonths[d.getUTCMonth()]}`; }
+  function dayDiff(a,b){ return Math.round((b-a)/DAY); }
   function addMonth(y,m){
-    const first = new Date(Date.UTC(y, m-1, 1));
-    const dow = (first.getUTCDay()+6)%7;
-    const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
-    const cells = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`);
-    for(let i=0;i<dow;i++) cells.push('<div class="day blank"></div>');
-    for(let day=1; day<=days; day++){
-      const iso = `${y}-${String(m).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-      const evs = AVAILABILITY.filter(a=>a.s===iso).sort((a,b)=>b.t-a.t);
-      const chips = evs.map(e=>{
-        const c = CALS[e.r];
-        const exact = Math.round(e.t).toLocaleString('en-US');
-        const short = '$' + (Math.round(e.t/100)/10) + 'k';
-        return `<a class="cev" style="background:${c.color}" href="#recommend" title="${c.name}: ${e.n} nights from ${iso}, US$${exact} total for 3 rooms">${c.short} ${short}</a>`;
+    let start = new Date(Date.UTC(y,m-1,1));
+    start.setUTCDate(start.getUTCDate() - ((start.getUTCDay()+6)%7));
+    let finish = new Date(Date.UTC(y,m,0));
+    finish.setUTCDate(finish.getUTCDate() + (6 - ((finish.getUTCDay()+6)%7)));
+    let html = `<div class="cal-month">${monthNames[m-1]} ${y}</div>
+      <div class="cal-dows">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}</div>`;
+    for(let w = new Date(start); w <= finish; w.setUTCDate(w.getUTCDate()+7)){
+      const wStart = new Date(w);
+      const wEnd = new Date(w); wEnd.setUTCDate(wEnd.getUTCDate()+6);
+      const segs = [];
+      for(const a of AVAILABILITY){
+        const sD = new Date(a.s+'T00:00:00Z');
+        const eD = addDays(a.s, a.n);
+        if(eD < wStart || sD > wEnd) continue;
+        const segStart = sD < wStart ? wStart : sD;
+        const segEnd = eD > wEnd ? wEnd : eD;
+        segs.push({a, startCol: dayDiff(wStart,segStart), endCol: dayDiff(wStart,segEnd)});
+      }
+      segs.sort((x,y)=>x.startCol-y.startCol || x.endCol-y.endCol);
+      const laneEnds = [];
+      segs.forEach(seg=>{
+        let lane = laneEnds.findIndex(e=>e < seg.startCol);
+        if(lane === -1){ lane = laneEnds.length; laneEnds.push(seg.endCol); }
+        else laneEnds[lane] = seg.endCol;
+        seg.lane = lane;
+      });
+      const laneCount = laneEnds.length;
+      const height = Math.max(78, 34 + laneCount*19);
+      const days = [];
+      for(let i=0;i<7;i++){
+        const d = new Date(wStart); d.setUTCDate(d.getUTCDate()+i);
+        days.push(`<div class="cal-day${d.getUTCMonth()+1===m?'':' out'}"><div class="num">${d.getUTCDate()}</div></div>`);
+      }
+      const bars = segs.map(seg=>{
+        const a = seg.a, c = CALS[a.r];
+        const exact = Math.round(a.t).toLocaleString('en-US');
+        const short = '$' + (Math.round(a.t/100)/10) + 'k';
+        const out = niceDate(iso(addDays(a.s, a.n)));
+        const left = (seg.startCol/7)*100;
+        const width = ((seg.endCol-seg.startCol+1)/7)*100;
+        return `<a class="bar" href="#recommend" style="left:calc(${left}% + 2px);width:calc(${width}% - 4px);top:${30+seg.lane*19}px;background:${c.color}" title="${c.name}: ${a.n} nights, ${niceDate(a.s)}–${out} 2027, US$${exact} total for 3 rooms">${c.short} ${a.n}n ${short}</a>`;
       }).join('');
-      cells.push(`<div class="day"><div class="num">${day}</div>${chips}</div>`);
+      html += `<div class="cal-week" style="height:${height}px">
+        <div class="cal-days">${days.join('')}</div>
+        <div class="cal-bars">${bars}</div>
+      </div>`;
     }
     const box = document.createElement('div');
-    box.innerHTML = `<div class="cal-month">${monthNames[m-1]} ${y}</div><div class="cal">${cells.join('')}</div>`;
+    box.innerHTML = html;
     host.appendChild(box);
   }
   addMonth(2027,2);
