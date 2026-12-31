@@ -59,13 +59,25 @@
   .pill.near{background:#e3f3ee;color:#0d5c49}
   .pill.mid{background:#fdf3dd;color:#7a5200}
   .pill.far{background:#f3e3e3;color:#7a2f2f}
-  .dest{display:grid;grid-template-columns:320px 1fr;gap:0;
-        background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  .dest{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
         overflow:hidden;margin-bottom:22px}
-  .dest .photo{min-height:260px}
-  .dest .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:170px 170px;gap:4px;background:#dde3e8}
+  .shot{position:relative;display:block;overflow:hidden}
+  .shot.lead{grid-row:1/3}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .shot:hover img{transform:scale(1.03)}
+  .shot .cap{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;
+             font-size:12px;padding:3px 8px;border-radius:999px;backdrop-filter:blur(3px)}
   .nophoto{background:linear-gradient(150deg,#143d59,#b4552d);color:#fff;display:flex;
            align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:600;min-height:260px}
+  .glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .tile{position:relative;display:block;border-radius:14px;overflow:hidden;background:#dde3e8;
+        aspect-ratio:4/3;text-decoration:none}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .tile:hover img{transform:scale(1.04)}
+  .tile .gcap{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;
+              background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:700}
+  .tile .gcap small{display:block;font-weight:400;opacity:.9;font-size:12px}
   .dest .body{padding:20px 24px}
   .dest h3{font-size:23px;margin-bottom:0}
   .dest .where{color:var(--muted);font-size:14px;margin-bottom:10px}
@@ -84,9 +96,8 @@
   ol.steps li{margin-bottom:8px}
   .links{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:8px}
   @media(max-width:760px){
-    .dest{grid-template-columns:1fr}
-    .dest .photo{min-height:200px}
-    .dest .photo img{min-height:200px}
+    .photos{grid-template-columns:1fr 1fr;grid-template-rows:210px 110px}
+    .shot.lead{grid-column:1/3;grid-row:auto}
     .cols{grid-template-columns:1fr}
     header.hero{padding:40px 0 30px}
   }
@@ -113,6 +124,7 @@
 <nav class="toc">
   <div class="wrap">
     <a href="#brief">The brief</a>
+    <a href="#glance">At a glance</a>
     <a href="#start">Start here</a>
     <a href="#map-section">Map</a>
     <a href="#compare">Compare</a>
@@ -137,6 +149,12 @@
       <h3>How to read the list</h3>
       <p>The options are ordered by <strong>flight time from Toronto</strong>. The strongest fits are highlighted at the top of the page; the full list follows the same order.</p>
     </div>
+  </section>
+
+  <section id="glance">
+    <h2>The trips at a glance</h2>
+    <p class="lede">One photo from each option. Tap a tile for the full entry.</p>
+    <div class="glance" id="glance-grid"></div>
   </section>
 
   <section id="start">
@@ -551,9 +569,57 @@ const bases = {
 function linkify(t){
   return t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m,txt,url)=>`<a href="${url}" target="_blank" rel="noopener">${txt}</a>`);
 }
+const galleries = {
+  3:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/2013_Old_San_Juan_01.JPG/1280px-2013_Old_San_Juan_01.JPG","Old San Juan"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Castillo_San_Felipe_Del_Morro_%2816869927311%29.jpg/1280px-Castillo_San_Felipe_Del_Morro_%2816869927311%29.jpg","Castillo del Morro"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Puerto_Rico_%28San_Juan%29_Coastal_view_with_fort_%28cropped%29.jpg/1280px-Puerto_Rico_%28San_Juan%29_Coastal_view_with_fort_%28cropped%29.jpg","Condado"]],
+  4:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bellas_Artes_01.jpg/1280px-Bellas_Artes_01.jpg","Palacio de Bellas Artes"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/DJI_0040-HDR_cropped.jpg/1280px-DJI_0040-HDR_cropped.jpg","Museo Jumex"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Plaza_R%C3%ADo_de_Janeiro_Colonia_Roma.JPG/1280px-Plaza_R%C3%ADo_de_Janeiro_Colonia_Roma.JPG","Roma"]],
+  5:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/024_Torre_del_Reloj_Cartagena_Colombia.JPG/1280px-024_Torre_del_Reloj_Cartagena_Colombia.JPG","Torre del Reloj"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/62_-_Carthag%C3%A8ne_-_D%C3%A9cembre_2008.jpg/1280px-62_-_Carthag%C3%A8ne_-_D%C3%A9cembre_2008.jpg","Castillo San Felipe"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG","Walled city"]],
+  7:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Casco_Antiguo_%28San_Felipe%29_-_Pamama.jpg/1280px-Casco_Antiguo_%28San_Felipe%29_-_Pamama.jpg","Casco Viejo"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Biomuseo_rear_stereo_pair_R.agr_%28cropped%29.jpg/1280px-Biomuseo_rear_stereo_pair_R.agr_%28cropped%29.jpg","Biomuseo"],
+     ["https://upload.wikimedia.org/wikipedia/commons/0/0e/Torre_de_panama_viejo.jpg","Panamá Viejo"]],
+  8:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Catedral_de_Yucat%C3%A1n.JPG/1280px-Catedral_de_Yucat%C3%A1n.JPG","Cathedral"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Monumento_a_la_patria.jpg/1280px-Monumento_a_la_patria.jpg","Paseo de Montejo"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Cenote_2.jpg/1280px-Cenote_2.jpg","Cenote"]],
+  9:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Handelskade_in_Willemstad.jpg/1280px-Handelskade_in_Willemstad.jpg","Handelskade"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Pietermaai_-_Mundo_Bizarro_%281%29.jpg/1280px-Pietermaai_-_Mundo_Bizarro_%281%29.jpg","Pietermaai"],
+     ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Grote_Knip_in_Curacao.jpg/1280px-Grote_Knip_in_Curacao.jpg","Grote Knip"]],
+  10:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/National_Theatre_of_Costa_Rica_-_October_2023.jpg/1280px-National_Theatre_of_Costa_Rica_-_October_2023.jpg","National Theatre"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Fachada_del_Museo_Nacional_de_Costa_Rica.JPG/1280px-Fachada_del_Museo_Nacional_de_Costa_Rica.JPG","National Museum"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/La_Sabana-Costa_Rica_2.JPG/1280px-La_Sabana-Costa_Rica_2.JPG","La Sabana"]],
+  11:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/BOG_La_Candelaria_alta.JPG/1280px-BOG_La_Candelaria_alta.JPG","La Candelaria"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg/1280px-2017_Bogot%C3%A1_Bas%C3%ADlica_del_Se%C3%B1or_Ca%C3%ADdo_de_Monserrate.jpg","Monserrate"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Patio_Museo_Botero_Bogota.JPG/1280px-Patio_Museo_Botero_Bogota.JPG","Museo Botero"]],
+  12:[["https://upload.wikimedia.org/wikipedia/commons/9/91/Lagoa_das_Sete_Cidades3.jpg","Sete Cidades"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Ayuntamiento%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_126-128_HDR.jpg/1280px-Ayuntamiento%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_126-128_HDR.jpg","Ponta Delgada"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vale_das_Furnas%2C_Povoa%C3%A7%C3%A3o%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG/1280px-Vale_das_Furnas%2C_Povoa%C3%A7%C3%A3o%2C_ilha_de_S%C3%A3o_Miguel%2C_A%C3%A7ores.JPG","Furnas"]],
+  13:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Canteras_EM1B2907_%2840642755393%29.jpg/1280px-Canteras_EM1B2907_%2840642755393%29.jpg","Las Canteras"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Columbus_House-Vegueta-Las_Palmas_Gran_Canaria.jpg/1280px-Columbus_House-Vegueta-Las_Palmas_Gran_Canaria.jpg","Vegueta"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Las_Palmas_Casa_de_colon_aussen.jpg/1280px-Las_Palmas_Casa_de_colon_aussen.jpg","Casa de Colón"]],
+  14:[["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Roque_Cinchado_und_Teide.jpg/1280px-Roque_Cinchado_und_Teide.jpg","Teide"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/La_Laguna_2022_-_main_facade.jpg/1280px-La_Laguna_2022_-_main_facade.jpg","La Laguna"],
+      ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/TEA.Tenerife.jpg/1280px-TEA.Tenerife.jpg","TEA"]]
+};
+dests.forEach(d=>{ d.gallery = galleries[d.id] || (d.img ? [[d.img,d.city]] : []); });
+
+function tileHTML(d){
+  const g = d.gallery && d.gallery[0];
+  return `<a class="tile" href="#dest-${d.id}">
+    ${g ? `<img src="${g[0]}" alt="${d.city}" loading="lazy">` : ``}
+    <span class="gcap">${d.city}<small>${d.country} · ${fmt(d.yyz)} from Toronto</small></span>
+  </a>`;
+}
+document.querySelector('#glance-grid').innerHTML = dests.slice().sort((a,b)=>a.yyz-b.yyz).map(tileHTML).join('');
+
 function destHTML(d){
+  const shots = (d.gallery || []).map((p,i)=>`<a class="shot${i===0?' lead':''}" href="${p[0]}" target="_blank" rel="noopener">
+    <img src="${p[0]}" alt="${p[1]}" loading="lazy"><span class="cap">${p[1]}</span></a>`).join('');
   return `<article class="dest" id="dest-${d.id}">
-    <div class="photo">${d.img ? `<img src="${d.img}" alt="${d.city}" loading="lazy">` : `<div class="nophoto">${d.city}<br><span style="font-weight:400;font-size:14px">${d.vibe}</span></div>`}</div>
+    <div class="photos">${shots || `<div class="nophoto">${d.city}<br><span style="font-weight:400;font-size:14px">${d.vibe}</span></div>`}</div>
     <div class="body">
       <h3>${d.city}</h3>
       <div class="where">${d.country} · ${d.vibe}</div>
