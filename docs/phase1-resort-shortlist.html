@@ -148,7 +148,17 @@
     <p class="lede">Prices are live totals (USD) from each resort's own booking engine for the dates shown, for all seven travellers. Three rooms: a family room for Harley/Erin/Barry, and two rooms for Morgan/Kyle and Gavin/Rachael.</p>
 
     <div class="box" style="margin-bottom:14px">
-      <div class="label">Best overall · CUN · 30 min transfer</div>
+      <div class="label">Best value · PVR · 10 min transfer</div>
+      <div class="value">Sunscape Puerto Vallarta — 4 nights, Sun 28 Feb → Thu 4 Mar</div>
+      <p><strong>US$3,364 total · $841/night.</strong> Three rooms at $1,244 for the family room and $1,060 each for the two double rooms.</p>
+      <p><strong>Trade-off:</strong> about $1,166 cheaper than Sensira, but the YYZ → PVR flight is 1h27 longer, so total door-to-door time is roughly an hour more.</p>
+      <p><strong>Travel:</strong> YYZ → PVR nonstop, 5h47; 10-min drive. Flights roughly CAD 350–600 pp return; private transfer ~US$40 each way.</p>
+      <p><strong>Resort:</strong> waterslide, kids' pool and playground; Kids' Club; all-inclusive.</p>
+      <p><strong>Other dates:</strong> 21–25 Feb US$3,400 ($850/night); 1–4 Mar (3 nights) US$2,469 ($823/night); 8–11 Feb (3 nights) US$2,685 ($895/night).</p>
+    </div>
+
+    <div class="box" style="margin-bottom:14px">
+      <div class="label">Best door-to-door · CUN · 30 min transfer</div>
       <div class="value">Sensira Resort &amp; Spa — 4 nights, Sun 28 Feb → Thu 4 Mar</div>
       <p><strong>US$4,530 total · $1,132/night.</strong> Three rooms at $1,510 each ($377/night each): a family room for Harley/Erin/Barry, and two double rooms for Morgan/Kyle and Gavin/Rachael.</p>
       <p><strong>Room option:</strong> three rooms is the value play; a two-bedroom suite for the four adults is not sold at a usable price on these dates.</p>
@@ -258,7 +268,7 @@
 
   <section id="live">
     <h2>How these prices were checked</h2>
-    <p class="lede">Every total comes from the resort's own booking engine, queried for the exact dates and party sizes. The engines are Sensira (Mirai), Velas Vallarta (Galaxy), Finest (Roiback) and Generations (Roiback/Lomas). Rates are in USD.</p>
+    <p class="lede">Every total comes from the resort's own booking engine, queried for the exact dates and party sizes. The engines are Sensira (Mirai), Velas Vallarta (Galaxy), Sunscape (Hyatt/Roiback), Finest (Roiback) and Generations (Roiback/Lomas). Rates are in USD.</p>
     <h3>Finest Playa Mujeres — live room totals, USD</h3>
     <div style="overflow-x:auto"><table>
       <thead><tr><th>Dates</th><th>Junior Suite, 2 adults + child</th><th>Junior Suite, 2 adults</th></tr></thead>
@@ -351,7 +361,7 @@ const resorts = [
   {n:15,region:"pac",name:"Grand Palladium Vallarta",area:"Punta de Mita",airport:"PVR",flight:347,drive:45,kids:"Baby Club 1–3, Mini Club 4–12 (age gap at 3.5)",water:"Children's splash area",rooms:"Family Selection suites",price:"$$–$$$",priceNote:"~US$300–450/night",lat:20.7620,lng:-105.3350,img:null,site:"https://www.palladiumhotelgroup.com/en/hotels/mexico/rivieranayarit/grand-palladium-vallarta-resort-spa",why:"Same Palladium family setup as the Akumal option, on the Pacific, with a longer transfer."},
   {n:16,region:"pac",name:"Hyatt Ziva Los Cabos",area:"San José del Cabo",airport:"SJD",flight:355,drive:18,kids:"KidZ Club 4–12 (9am–5pm)",water:"Mini water park, five slides, splash zone",rooms:"Suites; two-bedroom suites sleep six",price:"$$$",priceNote:"~US$500–650/night",lat:20.8440,lng:-109.7970,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/SJDBL2/001.jpg",site:"https://www.hyatt.com/ziva/en-US/sjdif-hyatt-ziva-los-cabos",why:"The strongest Los Cabos family pick: a five-slide mini water park and big suites, 18 minutes from the airport."},
   {n:17,region:"pac",name:"Royal Solaris Los Cabos",area:"San José del Cabo",airport:"SJD",flight:355,drive:25,kids:"Kids' club",water:"Pools",rooms:"Family rooms",price:"$$",priceNote:"~US$250–400/night",lat:20.8280,lng:-109.7900,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/SJDRS2/001.jpg",site:"https://clubsolaris.com/resort/royal-solaris-los-cabos",why:"The value option on the Los Cabos side, 25 minutes from the airport."},
-  {n:18,region:"pac",name:"Sunscape Puerto Vallarta",area:"Hotel Zone, Puerto Vallarta",airport:"PVR",flight:347,drive:10,kids:"Kids' club; separate kids' pool",water:"Waterslide, playground",rooms:"Family rooms",price:"$$",priceNote:"~US$250–380/night",lat:20.6280,lng:-105.2360,img:null,site:"https://www.sunscapepuertovallarta.com/",why:"Ten minutes from the airport with a waterslide and kids' pool — the cheap, fast option on the Pacific."}
+  {n:18,region:"pac",name:"Sunscape Puerto Vallarta",area:"Hotel Zone, Puerto Vallarta",airport:"PVR",flight:347,drive:10,kids:"Kids' club; separate kids' pool",water:"Waterslide, playground",rooms:"Family rooms",price:"$$",priceNote:"Live: US$3,364 total for 4n (3 rooms)",lat:20.6280,lng:-105.2360,img:null,site:"https://www.sunscapepuertovallarta.com/",why:"Ten minutes from the airport with a waterslide and kids' pool — the cheap, fast option on the Pacific."}
 ];
 
 const pillClass = d => d<=40 ? 'near' : (d<=60 ? 'mid' : 'far');
