@@ -72,6 +72,14 @@
   .nophoto{background:linear-gradient(150deg,#0e6b74,#147d88);color:#fff;display:flex;
            align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:600}
   .footnote{font-size:13.5px;color:var(--muted)}
+  .cal-wrap{overflow-x:auto}
+  .cal{display:grid;grid-template-columns:repeat(7,minmax(88px,1fr));gap:4px;min-width:680px}
+  .cal .dow{font-size:11px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em}
+  .cal .day{min-height:82px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px;font-size:12px}
+  .cal .day.blank{background:transparent;border-color:transparent}
+  .cal .day .num{color:var(--muted);font-size:11px;font-weight:700}
+  .cev{display:block;margin-top:2px;padding:2px 4px;border-radius:4px;font-size:10.5px;line-height:1.25;color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal-month{font-size:14px;font-weight:700;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
   ol.steps{padding-left:20px}
   ol.steps li{margin-bottom:8px}
   @media(max-width:760px){
@@ -88,7 +96,7 @@
   <div class="wrap">
     <h1>February in Mexico</h1>
     <p>Resort shortlist for the group — seven travellers, four nights, one very portable three-year-old.</p>
-    <p style="opacity:.7;font-size:14px">Drafted 31 December 2026 · prices and availability to be confirmed on the dates</p>
+    <p style="opacity:.7;font-size:14px">Prices checked 31 December 2026 · availability moves; confirm on the dates</p>
     <div class="chips">
       <span class="chip">Feb 2027</span>
       <span class="chip">Direct from Toronto (YYZ)</span>
@@ -103,6 +111,7 @@
   <div class="wrap">
     <a href="#trip">The trip</a>
     <a href="#recommend">Recommendations</a>
+    <a href="#calendar">Calendar</a>
     <a href="#findings">Travel facts</a>
     <a href="#map-section">Map</a>
     <a href="#compare">Compare</a>
@@ -153,7 +162,7 @@
       <p><strong>US$3,364 total · $841/night.</strong> Three rooms at $1,244 for the family room and $1,060 each for the two double rooms.</p>
       <p><strong>Trade-off:</strong> about $1,166 cheaper than Sensira, but the YYZ → PVR flight is 1h27 longer, so total door-to-door time is roughly an hour more.</p>
       <p><strong>Travel:</strong> YYZ → PVR nonstop, 5h47; 10-min drive. Flights roughly CAD 350–600 pp return; private transfer ~US$40 each way.</p>
-      <p><strong>Resort:</strong> waterslide, kids' pool and playground; Kids' Club; all-inclusive.</p>
+      <p><strong>Resort:</strong> waterslide, kids' pool and playground; Kids' Club; all-inclusive. <a href="https://www.hyattinclusivecollection.com/en/resorts-hotels/sunscape/mexico/puerto-vallarta-resort-spa/activities/" target="_blank" rel="noopener">Kids' club &amp; activities →</a></p>
       <p><strong>Other dates:</strong> 21–25 Feb US$3,400 ($850/night); 1–4 Mar (3 nights) US$2,469 ($823/night); 8–11 Feb (3 nights) US$2,685 ($895/night).</p>
     </div>
 
@@ -163,7 +172,7 @@
       <p><strong>US$4,530 total · $1,132/night.</strong> Three rooms at $1,510 each ($377/night each): a family room for Harley/Erin/Barry, and two double rooms for Morgan/Kyle and Gavin/Rachael.</p>
       <p><strong>Room option:</strong> three rooms is the value play; a two-bedroom suite for the four adults is not sold at a usable price on these dates.</p>
       <p><strong>Travel:</strong> YYZ → CUN nonstop, 4h20; 30-min drive to Puerto Morelos. Rough flights CAD 350–600 pp return; private transfer ~US$80 each way.</p>
-      <p><strong>Resort:</strong> aquapark, mini golf, climbing wall, zipline; Baby Explorer 18 mo–3 and Adventure Club 4–12 (Barry sits between the clubs); all-inclusive.</p>
+      <p><strong>Resort:</strong> aquapark, mini golf, climbing wall, zipline; Baby Explorer 18 mo–3 and Adventure Club 4–12 (Barry sits between the clubs); all-inclusive. <a href="https://sensiraresorts.com/en/kids-autonomy" target="_blank" rel="noopener">Kids' club details →</a></p>
     </div>
 
     <div class="box" style="margin-bottom:14px">
@@ -183,7 +192,7 @@
       <div class="value">Velas Vallarta — 4 nights, Sun 28 Feb → Thu 4 Mar</div>
       <p><strong>US$5,789 total · $1,447/night.</strong> Three Deluxe Studios at $1,930 each ($482/night each). <strong>Two-room option:</strong> a Deluxe Studio plus a Two Bedroom Lock-off for the four adults: US$7,099 total ($1,775/night).</p>
       <p><strong>Travel:</strong> YYZ → PVR nonstop, 5h47; 7-min drive. Flights roughly CAD 350–600 pp return.</p>
-      <p><strong>Resort:</strong> all-suite, two pools and a waterway, Kids' Club, on the Marina Vallarta beach.</p>
+      <p><strong>Resort:</strong> all-suite, two pools and a waterway, Kids' Club, on the Marina Vallarta beach. <a href="https://www.velasvallarta.com/amenities/kids-club" target="_blank" rel="noopener">Kids' club details →</a></p>
     </div>
 
     <div class="box" style="margin-bottom:14px">
@@ -191,7 +200,7 @@
       <div class="value">Finest Playa Mujeres — 3 nights, Mon 8 → Thu 11 Feb</div>
       <p><strong>US$6,699 total · $2,233/night.</strong> Family suite $2,577 and two double suites at $2,061 each.</p>
       <p><strong>Travel:</strong> YYZ → CUN nonstop, 4h20; 40-min drive to Playa Mujeres. Same flight band, longer transfer.</p>
-      <p><strong>Resort:</strong> Mini Club 3–6 and Imagine Lounge dinner daycare (potty-trained 3+, 90 min). The best "Barry gets watched" option — at roughly 1.5× the Sensira price.</p>
+      <p><strong>Resort:</strong> Mini Club 3–6 and Imagine Lounge dinner daycare (potty-trained 3+, 90 min). The best "Barry gets watched" option — at roughly 1.5× the Sensira price. <a href="https://www.finestresorts.com/cancun/finest-playa-mujeres/finest-for-kids/" target="_blank" rel="noopener">Kids' club details →</a></p>
     </div>
 
     <div class="box">
@@ -199,6 +208,14 @@
       <div class="value">Generations Riviera Maya</div>
       <p>4 nights, 21–25 Feb: the Oceanfront One Bedroom Suite is US$3,609, but four adults need a Two Bedroom suite at US$10,826. Total about US$14,435 — far above the rest.</p>
     </div>
+  </section>
+
+  <section id="calendar">
+    <h2>Availability calendar</h2>
+    <p class="lede">Every window priced so far, by check-in date. Each entry links to the recommendation section; hover for the resort, number of nights and exact total. "Sun" is Sunscape Puerto Vallarta.</p>
+    <div class="legend" id="cal-legend"></div>
+    <div id="cal-grid" class="cal-wrap"></div>
+    <p class="footnote">To update: edit the <code>AVAILABILITY</code> array in the page source and re-publish. The calendar redraws from it.</p>
   </section>
 
   <section id="findings">
@@ -342,26 +359,26 @@
 <script>
 const resorts = [
   // ---- Riviera Maya ----
-  {n:1,region:"rm",name:"Sensira Resort & Spa",area:"Puerto Morelos",airport:"CUN",flight:260,drive:30,kids:"Baby Explorer 18 mo–3; Adventure Club 4–12 (age gap at 3.5)",water:"Aquapark, mini golf, climbing wall, zipline",rooms:"Suites",price:"$$–$$$",priceNote:"~US$280–400/night",lat:20.8460,lng:-86.9045,img:"https://sensiraresorts.com/images/wp/elementor/thumbs/Familia-CamasBalinesas-BeachFamilyArea-1-qq0d15mxndivjwatt8di14deigsjq06wibodt90iy8.webp",site:"https://sensiraresorts.com/en",why:"Shortest transfer on the Cancún side, with a real aquapark. Watch the club age split for a 3.5-year-old."},
-  {n:2,region:"rm",name:"Generations Riviera Maya",area:"Puerto Morelos",airport:"CUN",flight:260,drive:30,kids:"Kids' club, supervised activity programme",water:"Pools; swim-up suites",rooms:"All-suite; swim-up terraces; separate sleeping areas",price:"$$$",priceNote:"~US$360–480/night",lat:20.8320,lng:-86.9210,img:null,site:"https://www.generationsrivieramaya.com/",why:"Best for separating a napping toddler from the grown-ups' evening. A 30-minute transfer."},
-  {n:3,region:"rm",name:"Finest Playa Mujeres",area:"Playa Mujeres",airport:"CUN",flight:260,drive:40,kids:"Mini Club 3–6 (9am–5pm); Imagine Lounge dinner daycare 5–10:30pm",water:"Mini water park, toddler pool + slides",rooms:"Suites from 800 sq ft; family suites with separate bedroom",price:"$$$",priceNote:"~US$400–600/night (confirm)",lat:21.2446,lng:-86.8062,img:"https://84c1b501fde61dba63bc-fa6d706bb129c036124b532437347c9f.ssl.cf1.rackcdn.com/u/resort/all-inclusive-family-caribbean-resorts.jpg",site:"https://www.finestresorts.com/cancun/finest-playa-mujeres/",why:"The most 'watched' three-year-old on the list: 3–6 Mini Club plus a proper dinner daycare, so Erin and Harley can eat without Barry."},
-  {n:4,region:"rm",name:"Iberostar Selection Paraíso Lindo",area:"Playa Paraíso",airport:"CUN",flight:260,drive:42,kids:"Kids' club 0–15, split by age",water:"Water park with slides, wave pool, lazy river",rooms:"Two-bedroom family room, 90 m², sleeps 6",price:"$$–$$$",priceNote:"~US$300–420/night",lat:20.7457,lng:-87.0211,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/CUNIL4/001.jpg",site:"https://www.iberostar.com/en/hotels/riviera-maya/iberostar-selection-paraiso-lindo/",why:"The easiest room math on the list — a two-bedroom, two-bathroom family room that sleeps six, a short transfer and a real water park."},
+  {n:1,region:"rm",name:"Sensira Resort & Spa",area:"Puerto Morelos",airport:"CUN",flight:260,drive:30,kids:"Baby Explorer 18 mo–3; Adventure Club 4–12 (age gap at 3.5)",water:"Aquapark, mini golf, climbing wall, zipline",rooms:"Suites",price:"$$–$$$",priceNote:"~US$280–400/night",lat:20.8460,lng:-86.9045,img:"https://sensiraresorts.com/images/wp/elementor/thumbs/Familia-CamasBalinesas-BeachFamilyArea-1-qq0d15mxndivjwatt8di14deigsjq06wibodt90iy8.webp",site:"https://sensiraresorts.com/en",kidsLink:"https://sensiraresorts.com/en/kids-autonomy",why:"Shortest transfer on the Cancún side, with a real aquapark. Watch the club age split for a 3.5-year-old."},
+  {n:2,region:"rm",name:"Generations Riviera Maya",area:"Puerto Morelos",airport:"CUN",flight:260,drive:30,kids:"Kids' club, supervised activity programme",water:"Pools; swim-up suites",rooms:"All-suite; swim-up terraces; separate sleeping areas",price:"$$$",priceNote:"~US$360–480/night",lat:20.8320,lng:-86.9210,img:null,site:"https://www.generationsrivieramaya.com/",kidsLink:"https://www.lomashospitality.com/en/hotel-generations-riviera-en-riviera-maya/kids_club/",why:"Best for separating a napping toddler from the grown-ups' evening. A 30-minute transfer."},
+  {n:3,region:"rm",name:"Finest Playa Mujeres",area:"Playa Mujeres",airport:"CUN",flight:260,drive:40,kids:"Mini Club 3–6 (9am–5pm); Imagine Lounge dinner daycare 5–10:30pm",water:"Mini water park, toddler pool + slides",rooms:"Suites from 800 sq ft; family suites with separate bedroom",price:"$$$",priceNote:"~US$400–600/night (confirm)",lat:21.2446,lng:-86.8062,img:"https://84c1b501fde61dba63bc-fa6d706bb129c036124b532437347c9f.ssl.cf1.rackcdn.com/u/resort/all-inclusive-family-caribbean-resorts.jpg",site:"https://www.finestresorts.com/cancun/finest-playa-mujeres/",kidsLink:"https://www.finestresorts.com/cancun/finest-playa-mujeres/finest-for-kids/",why:"The most 'watched' three-year-old on the list: 3–6 Mini Club plus a proper dinner daycare, so Erin and Harley can eat without Barry."},
+  {n:4,region:"rm",name:"Iberostar Selection Paraíso Lindo",area:"Playa Paraíso",airport:"CUN",flight:260,drive:42,kids:"Kids' club 0–15, split by age",water:"Water park with slides, wave pool, lazy river",rooms:"Two-bedroom family room, 90 m², sleeps 6",price:"$$–$$$",priceNote:"~US$300–420/night",lat:20.7457,lng:-87.0211,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/CUNIL4/001.jpg",site:"https://www.iberostar.com/en/hotels/riviera-maya/iberostar-selection-paraiso-lindo/",kidsLink:"https://www.iberostar.com/en/hotels/riviera-maya/iberostar-selection-paraiso-lindo/",why:"The easiest room math on the list — a two-bedroom, two-bathroom family room that sleeps six, a short transfer and a real water park."},
   {n:5,region:"rm",name:"Sandos Caracol",area:"Playa del Carmen",airport:"CUN",flight:260,drive:50,kids:"Kids' club",water:"Water park; cenotes and wildlife on site",rooms:"Family rooms",price:"$$",priceNote:"~US$190–280/night",lat:20.6472,lng:-87.1052,img:"https://www.sandos.com/sites/default/files/2026-09/Landing-Caracol-Final_0.jpg",site:"https://www.sandos.com/",why:"A water park in a jungle with cenotes and coatis — a lot of free wonder for a curious three-year-old."},
   {n:6,region:"rm",name:"Barceló Maya Tropical",area:"Xpu-Ha",airport:"CUN",flight:260,drive:50,kids:"Kids' club",water:"Water park, bowling, five-hotel complex",rooms:"Family rooms",price:"$$$–$$$$",priceNote:"~US$450–650/night",lat:20.4977,lng:-87.2194,img:"https://static.barcelo.com/content/dam/bhg/master/es/hoteles/mexico/riviera-maya/barcelo-maya-tropical/main-photos/hotel/BMAYAT_VIEW_54.jpg",site:"https://www.barcelo.com/en-us/barcelo-maya-tropical/",why:"Enormous, with a 2 km beach. Probably more than you need with a toddler."},
   {n:7,region:"rm",name:"Iberostar Waves Quetzal",area:"Playacar, Playa del Carmen",airport:"CUN",flight:260,drive:55,kids:"Star Camp 4–17 (Barry too young); babysitting / nanny for hire",water:"Four pools, children's pool",rooms:"350 rooms; family rooms with balconies",price:"$$",priceNote:"~US$250–380/night",lat:20.6150,lng:-87.0850,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/CUNIQ4/001.jpg",site:"https://www.iberostar.com/en/hotels/riviera-maya/iberostar-waves-quetzal/",why:"Erin's pick. Compact, beachfront in Playacar. Star Camp starts at 4, so Barry needs a hired sitter."},
   {n:8,region:"rm",name:"Hotel Xcaret Mexico",area:"Playa del Carmen",airport:"CUN",flight:260,drive:55,kids:"Kids' club",water:"River channels; Xcaret parks included",rooms:"Suites",price:"$$$",priceNote:"~US$290–450/night",lat:20.5779,lng:-87.1194,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/CUNHX2/001.jpg",site:"https://www.hotelxcaret.com/en/",why:"Days out need no planning: unlimited Xcaret parks are in the rate, so Morgan, Kyle, Gavin and Rachael can keep moving."},
-  {n:9,region:"rm",name:"Grand Palladium Kantenah (Family Selection)",area:"Akumal",airport:"CUN",flight:260,drive:60,kids:"Baby Club 1–3, Mini Club 4–12 (age gap at 3.5)",water:"Children's water park",rooms:"Family suites; family butler",price:"$$–$$$",priceNote:"~US$300–450/night",lat:20.4656,lng:-87.2527,img:"https://www.palladiumhotelgroup.com/content/dam/palladium/images/hoteles/mexico/riviera-maya/hotel/piscinas/grand-palladium-riviera-maya-resort-spa/piscina-principal/Grand-Palladium-Kantenah-Resort-Spa_Vista-a%C3%A9rea-de-la-piscina-principal-y-la-playa1.jpg",site:"https://www.palladiumhotelgroup.com/en/hotels/mexico/rivieramaya/grand-palladium-kantenah-resort-spa",why:"A family butler and a baby club make this the most 'Barry is looked after' option — the club age split leaves a 3.5-year-old between groups."},
+  {n:9,region:"rm",name:"Grand Palladium Kantenah (Family Selection)",area:"Akumal",airport:"CUN",flight:260,drive:60,kids:"Baby Club 1–3, Mini Club 4–12 (age gap at 3.5)",water:"Children's water park",rooms:"Family suites; family butler",price:"$$–$$$",priceNote:"~US$300–450/night",lat:20.4656,lng:-87.2527,img:"https://www.palladiumhotelgroup.com/content/dam/palladium/images/hoteles/mexico/riviera-maya/hotel/piscinas/grand-palladium-riviera-maya-resort-spa/piscina-principal/Grand-Palladium-Kantenah-Resort-Spa_Vista-a%C3%A9rea-de-la-piscina-principal-y-la-playa1.jpg",site:"https://www.palladiumhotelgroup.com/en/hotels/mexico/rivieramaya/grand-palladium-kantenah-resort-spa",kidsLink:"https://www.palladiumhotelgroup.com/en/hotels/mexico/rivieramaya/grand-palladium-kantenah-resort-spa/just-for-kids",why:"A family butler and a baby club make this the most 'Barry is looked after' option — the club age split leaves a 3.5-year-old between groups."},
   {n:10,region:"rm",name:"Bahia Principe Grand Tulum",area:"Akumal",airport:"CUN",flight:260,drive:68,kids:"Kids' club; Hakuna Matata splash area",water:"Splash park",rooms:"Junior suite with sofa bed",price:"$$",priceNote:"~US$190–260/night",lat:20.4465,lng:-87.2740,img:null,site:"https://www.bahia-principe.com/",why:"Best value with a water play area. Large complex, so expect the internal train or walking."},
   {n:11,region:"rm",name:"Hilton Tulum Riviera Maya",area:"Tulum",airport:"CUN",flight:260,drive:95,kids:"Kids' club",water:"Pools",rooms:"735 rooms",price:"$$–$$$",priceNote:"confirm",lat:20.3167,lng:-87.3733,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/CUNHT2/K1/001.jpg",site:"https://www.hilton.com/en/hotels/cunhihh-hilton-tulum-riviera-maya-all-inclusive-resort/",why:"New and spacious, but 1.5 hours from Cancún."},
-  {n:12,region:"rm",name:"Dreams Tulum",area:"Tulum",airport:"CUN",flight:260,drive:100,kids:"Explorer's Club 3–12, 9am–10pm; babysitting",water:"Splash fountain, water park",rooms:"Family Suite Deluxe sleeps up to 7",price:"$$",priceNote:"~US$190–260/night",lat:20.2939,lng:-87.3858,img:null,site:"https://www.hyatt.com/dreams/en-US/dretu-dreams-tulum",why:"The cleanest childcare match: Explorer's Club takes three-year-olds from 9am to 10pm, with babysitting. The cost is the 1.5–2 hour CUN transfer."},
+  {n:12,region:"rm",name:"Dreams Tulum",area:"Tulum",airport:"CUN",flight:260,drive:100,kids:"Explorer's Club 3–12, 9am–10pm; babysitting",water:"Splash fountain, water park",rooms:"Family Suite Deluxe sleeps up to 7",price:"$$",priceNote:"~US$190–260/night",lat:20.2939,lng:-87.3858,img:null,site:"https://www.hyatt.com/dreams/en-US/dretu-dreams-tulum",kidsLink:"https://www.hyattinclusivecollection.com/en/resorts-hotels/dreams/mexico/tulum-resort-spa/activities/",why:"The cleanest childcare match: Explorer's Club takes three-year-olds from 9am to 10pm, with babysitting. The cost is the 1.5–2 hour CUN transfer."},
 
   // ---- Pacific ----
-  {n:13,region:"pac",name:"Velas Vallarta",area:"Marina Vallarta",airport:"PVR",flight:347,drive:7,kids:"Kids' Club 3–12 (resort guide; some pages say 4–12)",water:"Two pools, waterway, water cascade",rooms:"All-suite; separate living space",price:"$$$",priceNote:"~US$450–600/night (confirm)",lat:20.6660,lng:-105.2640,img:null,site:"https://www.velasvallarta.com/",why:"The shortest airport transfer anywhere on this list — about 7 minutes. All-suite rooms help with a toddler."},
+  {n:13,region:"pac",name:"Velas Vallarta",area:"Marina Vallarta",airport:"PVR",flight:347,drive:7,kids:"Kids' Club 3–12 (resort guide; some pages say 4–12)",water:"Two pools, waterway, water cascade",rooms:"All-suite; separate living space",price:"$$$",priceNote:"~US$450–600/night (confirm)",lat:20.6660,lng:-105.2640,img:null,site:"https://www.velasvallarta.com/",kidsLink:"https://www.velasvallarta.com/amenities/kids-club",why:"The shortest airport transfer anywhere on this list — about 7 minutes. All-suite rooms help with a toddler."},
   {n:14,region:"pac",name:"Marival Emotions",area:"Nuevo Vallarta",airport:"PVR",flight:347,drive:30,kids:"Kids' club 4–12 (9am–5pm); nanny available",water:"Water park, pirate-themed pool",rooms:"Suites; sleeps 5+",price:"$$–$$$",priceNote:"~US$350–500/night",lat:20.6880,lng:-105.2940,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/PVRMV2/001.jpg",site:"https://www.marivalemotions.com/",why:"A proper water park and big suites, 30 minutes from the airport."},
-  {n:15,region:"pac",name:"Grand Palladium Vallarta",area:"Punta de Mita",airport:"PVR",flight:347,drive:45,kids:"Baby Club 1–3, Mini Club 4–12 (age gap at 3.5)",water:"Children's splash area",rooms:"Family Selection suites",price:"$$–$$$",priceNote:"~US$300–450/night",lat:20.7620,lng:-105.3350,img:null,site:"https://www.palladiumhotelgroup.com/en/hotels/mexico/rivieranayarit/grand-palladium-vallarta-resort-spa",why:"Same Palladium family setup as the Akumal option, on the Pacific, with a longer transfer."},
+  {n:15,region:"pac",name:"Grand Palladium Vallarta",area:"Punta de Mita",airport:"PVR",flight:347,drive:45,kids:"Baby Club 1–3, Mini Club 4–12 (age gap at 3.5)",water:"Children's splash area",rooms:"Family Selection suites",price:"$$–$$$",priceNote:"~US$300–450/night",lat:20.7620,lng:-105.3350,img:null,site:"https://www.palladiumhotelgroup.com/en/hotels/mexico/rivieranayarit/grand-palladium-vallarta-resort-spa",kidsLink:"https://www.palladiumhotelgroup.com/en/hotels/mexico/rivieranayarit/grand-palladium-vallarta-resort-spa/just-for-kids",why:"Same Palladium family setup as the Akumal option, on the Pacific, with a longer transfer."},
   {n:16,region:"pac",name:"Hyatt Ziva Los Cabos",area:"San José del Cabo",airport:"SJD",flight:355,drive:18,kids:"KidZ Club 4–12 (9am–5pm)",water:"Mini water park, five slides, splash zone",rooms:"Suites; two-bedroom suites sleep six",price:"$$$",priceNote:"~US$500–650/night",lat:20.8440,lng:-109.7970,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/SJDBL2/001.jpg",site:"https://www.hyatt.com/ziva/en-US/sjdif-hyatt-ziva-los-cabos",why:"The strongest Los Cabos family pick: a five-slide mini water park and big suites, 18 minutes from the airport."},
   {n:17,region:"pac",name:"Royal Solaris Los Cabos",area:"San José del Cabo",airport:"SJD",flight:355,drive:25,kids:"Kids' club",water:"Pools",rooms:"Family rooms",price:"$$",priceNote:"~US$250–400/night",lat:20.8280,lng:-109.7900,img:"https://assets.vacationvaults.ca/image/upload/c_fill,g_auto,h_450,w_600/f_auto/q_auto/v1/hotel-images/SJDRS2/001.jpg",site:"https://clubsolaris.com/resort/royal-solaris-los-cabos",why:"The value option on the Los Cabos side, 25 minutes from the airport."},
-  {n:18,region:"pac",name:"Sunscape Puerto Vallarta",area:"Hotel Zone, Puerto Vallarta",airport:"PVR",flight:347,drive:10,kids:"Kids' club; separate kids' pool",water:"Waterslide, playground",rooms:"Family rooms",price:"$$",priceNote:"Live: US$3,364 total for 4n (3 rooms)",lat:20.6280,lng:-105.2360,img:null,site:"https://www.sunscapepuertovallarta.com/",why:"Ten minutes from the airport with a waterslide and kids' pool — the cheap, fast option on the Pacific."}
+  {n:18,region:"pac",name:"Sunscape Puerto Vallarta",area:"Hotel Zone, Puerto Vallarta",airport:"PVR",flight:347,drive:10,kids:"Kids' club; separate kids' pool",water:"Waterslide, playground",rooms:"Family rooms",price:"$$",priceNote:"Live: US$3,364 total for 4n (3 rooms)",lat:20.6280,lng:-105.2360,img:null,site:"https://www.sunscapepuertovallarta.com/",kidsLink:"https://www.hyattinclusivecollection.com/en/resorts-hotels/sunscape/mexico/puerto-vallarta-resort-spa/activities/",why:"Ten minutes from the airport with a waterslide and kids' pool — the cheap, fast option on the Pacific."}
 ];
 
 const pillClass = d => d<=40 ? 'near' : (d<=60 ? 'mid' : 'far');
@@ -416,6 +433,7 @@ function cardHTML(r){
       </dl>
       <div class="links">
         <a href="${r.site}" target="_blank" rel="noopener">Official site →</a>
+        ${r.kidsLink ? `<a href="${r.kidsLink}" target="_blank" rel="noopener">Kids &amp; family details →</a>` : ''}
         <a href="https://www.google.com/maps/search/${encodeURIComponent(r.name)}" target="_blank" rel="noopener">Google Maps →</a>
         <a href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(r.name)}&checkin=2027-02-21&checkout=2027-02-25&group_adults=2&group_children=1&age=3&no_rooms=1" target="_blank" rel="noopener">Check 21–25 Feb (2+child) →</a>
       </div>
@@ -445,6 +463,70 @@ airports.forEach(([nm,la,lo])=>{
     .addTo(map).bindPopup(`<strong>${nm}</strong>`);
 });
 map.fitBounds(pts,{padding:[30,30]});
+
+// ---- AVAILABILITY: edit this block to update the calendar ----
+const CALS = {
+  sun:    {name:"Sunscape Puerto Vallarta", short:"Sun",    color:"#0e6b74"},
+  sensira:{name:"Sensira Resort & Spa",      short:"Sensira", color:"#2e5aa8"},
+  velas:  {name:"Velas Vallarta",            short:"Velas",   color:"#a15c00"},
+  finest: {name:"Finest Playa Mujeres",      short:"Finest",  color:"#6a3d8a"},
+  gen:    {name:"Generations Riviera Maya",  short:"Gen",     color:"#5b6b73"}
+};
+const AVAILABILITY = [
+  {r:"sun",    s:"2027-02-08", n:3, t:2685},
+  {r:"sun",    s:"2027-02-14", n:4, t:3682},
+  {r:"sun",    s:"2027-02-21", n:4, t:3400},
+  {r:"sun",    s:"2027-02-28", n:4, t:3364},
+  {r:"sun",    s:"2027-03-01", n:3, t:2469},
+  {r:"sun",    s:"2027-03-07", n:4, t:3364},
+  {r:"sensira",s:"2027-02-07", n:4, t:4640},
+  {r:"sensira",s:"2027-02-14", n:4, t:4557},
+  {r:"sensira",s:"2027-02-21", n:4, t:4640},
+  {r:"sensira",s:"2027-02-28", n:4, t:4530},
+  {r:"sensira",s:"2027-03-01", n:3, t:3397},
+  {r:"sensira",s:"2027-03-07", n:4, t:4530},
+  {r:"velas",  s:"2027-02-08", n:3, t:4342},
+  {r:"velas",  s:"2027-02-14", n:4, t:6399},
+  {r:"velas",  s:"2027-02-21", n:4, t:6161},
+  {r:"velas",  s:"2027-02-28", n:4, t:5789},
+  {r:"finest", s:"2027-02-08", n:3, t:6699},
+  {r:"finest", s:"2027-02-21", n:4, t:10556},
+  {r:"finest", s:"2027-02-28", n:4, t:11246},
+  {r:"gen",    s:"2027-02-21", n:4, t:14435}
+];
+
+function renderCalendar(){
+  const legend = document.getElementById('cal-legend');
+  if(!legend) return;
+  legend.innerHTML = Object.values(CALS).map(c=>`<span><span class="dot" style="background:${c.color}"></span>${c.name}</span>`).join('');
+  const host = document.getElementById('cal-grid');
+  host.innerHTML = '';
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function addMonth(y,m){
+    const first = new Date(Date.UTC(y, m-1, 1));
+    const dow = (first.getUTCDay()+6)%7;
+    const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const cells = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`);
+    for(let i=0;i<dow;i++) cells.push('<div class="day blank"></div>');
+    for(let day=1; day<=days; day++){
+      const iso = `${y}-${String(m).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const evs = AVAILABILITY.filter(a=>a.s===iso).sort((a,b)=>b.t-a.t);
+      const chips = evs.map(e=>{
+        const c = CALS[e.r];
+        const exact = Math.round(e.t).toLocaleString('en-US');
+        const short = '$' + (Math.round(e.t/100)/10) + 'k';
+        return `<a class="cev" style="background:${c.color}" href="#recommend" title="${c.name}: ${e.n} nights from ${iso}, US$${exact} total for 3 rooms">${c.short} ${short}</a>`;
+      }).join('');
+      cells.push(`<div class="day"><div class="num">${day}</div>${chips}</div>`);
+    }
+    const box = document.createElement('div');
+    box.innerHTML = `<div class="cal-month">${monthNames[m-1]} ${y}</div><div class="cal">${cells.join('')}</div>`;
+    host.appendChild(box);
+  }
+  addMonth(2027,2);
+  addMonth(2027,3);
+}
+renderCalendar();
 </script>
 </body>
 </html>
