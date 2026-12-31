@@ -200,7 +200,7 @@
 
   <section id="options-list">
     <h2>The full shortlist</h2>
-    <p class="lede">Eight picks, ordered by flight time from Toronto. Each has a four-night shape you can lengthen or shorten.</p>
+    <p class="lede">Eleven picks, ordered by flight time from Toronto. Each has a four-night shape you can lengthen or shorten.</p>
     <div id="destinations"></div>
   </section>
 
@@ -216,6 +216,9 @@
       <li><strong>Curaçao</strong> — Carnival ends in February; early March is quiet.</li>
       <li><strong>San José</strong> — no major city-wide event in early March.</li>
       <li><strong>Bogotá</strong> — no major city-wide event found in early March.</li>
+      <li><strong>Ponta Delgada</strong> — nothing major in early March; the weather is changeable.</li>
+      <li><strong>Las Palmas</strong> — Carnival season has ended; early March is quiet.</li>
+      <li><strong>Tenerife</strong> — Santa Cruz Carnival has ended; early March is quiet.</li>
     </ul>
   </section>
 
@@ -427,6 +430,80 @@ const dests = [
     img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Bogota%2C_Colombia_%2836668708290%29.jpg/960px-Bogota%2C_Colombia_%2836668708290%29.jpg",
     lat:4.7110, lng:-74.0721
   }
+  ,
+  {
+    id:12, city:"Ponta Delgada", country:"Azores, Portugal", code:"PDL", vibe:"Volcanic island · nature and art",
+    yyz:355, yyzAirlines:"Azores Airlines; seasonal Air Canada/WestJet",
+    weather:"~15–17°C, mild and showery",
+    bestFor:"Nature, hot springs and modern art",
+    why:"São Miguel is a green volcanic island with crater lakes, steaming hot springs and a small but likeable modern-art centre. Ponta Delgada is compact and walkable; the rest of the island is best seen on guided day trips.",
+    itinerary:[
+      "Arrive in Ponta Delgada; walk the old town and harbour; dinner at A Tasca.",
+      "Sete Cidades crater lakes and Lagoa do Fogo with a guide. Dinner at Caldeiras & Vulcões.",
+      "Furnas thermal pools and Terra Nostra Garden; cozido lunch. Evening at the hotel.",
+      "Arquipélago in Ribeira Grande and Galeria Fonseca Macedo; sunset back in Ponta Delgada.",
+      "Depart."
+    ],
+    stay3:"[Octant Ponta Delgada](https://pontadelgada.octanthotels.com/en) · [Terra Nostra Garden Hotel](https://www.bensaudehotels.com/en/terranostragardenhotel)",
+    stay4:"[Octant Furnas](https://furnasboutiquehotel.com/)",
+    eat:"[A Tasca](https://www.visitpontadelgada.pt/comer/restauracao/geo_artigo/a-tasca-86) · [Bar Caloura](https://www.google.com/maps/search/Bar+Caloura+Azores) · [Caldeiras & Vulcões](https://caldeirasevulcoes.com/en/)",
+    art:"[Arquipélago – Centro de Artes Contemporâneas](https://arquipelagocentrodeartes.azores.gov.pt/en/) · [Galeria Fonseca Macedo](https://fonsecamacedo.com/)",
+    relax:"Terra Nostra Garden · hot springs · crater lakes",
+    culture:"Sete Cidades · Furnas · Lagoa do Fogo",
+    safety:"The Azores are very safe. Weather changes quickly — carry a rain layer and check sea conditions before swimming or hiking. Use licensed taxis or guided tours if you're not driving.",
+    link:"https://www.visitazores.com/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Ayuntamiento%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_126-128_HDR.jpg/960px-Ayuntamiento%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-29%2C_DD_126-128_HDR.jpg",
+    lat:37.7412, lng:-25.6756
+  },
+  {
+    id:13, city:"Las Palmas", country:"Gran Canaria, Spain", code:"LPA", vibe:"Canary Island city · art and beach",
+    yyz:440, yyzAirlines:"Air Transat — Sundays only (to 4 Apr 2027)",
+    weather:"~20–22°C, sunny",
+    bestFor:"City beach, contemporary art and old town",
+    why:"Las Palmas is a real city with a long city beach, a handsome old quarter and a strong contemporary art museum. Warmer than the other cities and very walkable; the trade is the single weekly Toronto flight.",
+    itinerary:[
+      "Arrive in Las Palmas; settle in Vegueta or Las Canteras. Walk the old town. Dinner at Casa Montesdeoca.",
+      "CAAM and Casa de Colón in the morning. Afternoon at Las Canteras beach. Dinner at Poemas by Hermanos Padrón.",
+      "Day trip to the mountains or the dunes of Maspalomas. Dinner in Vegueta.",
+      "Museo Canario, Triana's shopping streets and a slow lunch. Afternoon at the beach.",
+      "Depart."
+    ],
+    stay3:"[Bull Reina Isabel & Spa](https://www.bullhotels.com/en/bull-reina-isabel-and-spa/) · [AC Hotel Gran Canaria](https://www.marriott.com/en-us/hotels/lpagr-ac-hotel-gran-canaria/overview/)",
+    stay4:"[Santa Catalina, a Royal Hideaway Hotel](https://www.barcelo.com/en-ca/santa-catalina-a-royal-hideaway-hotel/)",
+    eat:"[Poemas by Hermanos Padrón](https://www.restaurantepoemas.com/) · [Casa Montesdeoca](https://restaurantecasamontesdeoca.com/) · [El Equilibrio](https://www.barcelo.com/en-ca/santa-catalina-a-royal-hideaway-hotel/)",
+    art:"[CAAM](https://caam.net/en/) · [Casa de Colón](https://casadecolon.grancanaria.com/) · [Museo Canario](https://www.google.com/maps/search/Museo+Canario+Las+Palmas)",
+    relax:"Las Canteras beach · hotel spas",
+    culture:"Vegueta · Triana · Maspalomas dunes",
+    safety:"Las Palmas is a safe city; use normal big-city caution in busy tourist areas and on the beach. Keep phones and bags out of sight, and use official taxis or ride apps.",
+    link:"https://www.grancanaria.com/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Canteras_EM1B2907_%2840642755393%29.jpg/960px-Canteras_EM1B2907_%2840642755393%29.jpg",
+    lat:28.1235, lng:-15.4363
+  },
+  {
+    id:14, city:"Tenerife", country:"Canary Islands, Spain", code:"TFS", vibe:"Island city · art and volcano",
+    yyz:445, yyzAirlines:"Air Canada — 2x weekly (to 29 Apr 2027)",
+    weather:"~20–22°C, sunny",
+    bestFor:"Contemporary art, historic towns and Teide",
+    why:"Santa Cruz has a dramatic Herzog & de Meuron art centre (TEA), a handsome old town and La Laguna's UNESCO streets a short ride away. Teide and the Anaga forest are day trips; the trade is the 7h25 flight.",
+    itinerary:[
+      "Arrive and settle in Santa Cruz or La Laguna. Walk the old town. Dinner at Moral.",
+      "TEA in the morning, Museo de Bellas Artes in the afternoon. Dinner at Nielsen.",
+      "Day trip to Teide National Park or the Anaga forest. Dinner in Santa Cruz.",
+      "La Laguna's UNESCO centre, then a slow lunch. Evening at the hotel.",
+      "Depart."
+    ],
+    stay3:"[Iberostar Heritage Grand Mencey](https://www.iberostar.com/en-ca/hotels/tenerife/iberostar-grand-mencey/) · [Hotel Laguna Nivaria](https://www.lagunanivaria.com/en/)",
+    stay4:"[Hotel Botánico & The Oriental Spa Garden](https://www.hotelbotanico.com/)",
+    eat:"[Moral](https://www.moralrestaurante.com/) · [Nielsen](https://nielsen-restaurante.com/) · [Etéreo by Pedro Nel](https://www.google.com/maps/search/Etereo+by+Pedro+Nel+Santa+Cruz+de+Tenerife)",
+    art:"[TEA](https://teatenerife.es/) · [Museo de Bellas Artes](https://www.santacruzdetenerife.es/web/servicios-municipales/cultura/museo-municipal-de-bellas-artes) · [MUNA](https://www.museosdetenerife.org/muna-museo-de-naturaleza-y-arqueologia/)",
+    relax:"Anaga forest · Teide · city cafés",
+    culture:"La Laguna · Teide National Park · Anaga",
+    safety:"Tenerife is a safe island; take normal big-city care in Santa Cruz and watch for pickpockets in busy areas. Hiking Teide and Anaga needs proper shoes and a weather check.",
+    link:"https://www.webtenerife.com/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/At_Palmetum_de_Santa_Cruz_de_Tenerife_2022_028.jpg/960px-At_Palmetum_de_Santa_Cruz_de_Tenerife_2022_028.jpg",
+    lat:28.4682, lng:-16.2546
+  }
+
 ];
 
 const fmt = m => Math.floor(m/60)+"h"+String(m%60).padStart(2,'0');
@@ -466,7 +543,10 @@ const bases = {
   8:"Centro Histórico · Paseo de Montejo",
   9:"Pietermaai · Willemstad",
   10:"Barrio Escalante · Barrio Amón",
-  11:"Chapinero · La Candelaria"
+  11:"Chapinero · La Candelaria",
+  12:"Ponta Delgada · São Miguel",
+  13:"Vegueta · Las Canteras",
+  14:"Santa Cruz · La Laguna"
 };
 function linkify(t){
   return t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m,txt,url)=>`<a href="${url}" target="_blank" rel="noopener">${txt}</a>`);
