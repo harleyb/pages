@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Mexico — where next?</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --ink:#1b2632; --muted:#5e6a76; --line:#dfe4e8; --paper:#ffffff;
+    --sand:#f6f2ea; --deep:#143d59; --deep-soft:#e7eff4;
+    --terra:#a64d27; --terra-soft:#fbebe3; --amber:#8a5a00;
+    --amber-soft:#fdf3dd; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);background:var(--sand);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  h1,h2,h3,h4{line-height:1.2;margin:0 0 .4em}
+  a{color:var(--deep)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  header.hero{background:linear-gradient(160deg,#143d59,#0c2a3f);color:#fff;padding:54px 0 42px}
+  header.hero h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.01em}
+  header.hero p{margin:.2em 0;opacity:.92;max-width:70ch}
+  .chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+        padding:6px 12px;border-radius:999px;font-size:14px}
+  nav.toc{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+          backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:11px 22px}
+  nav.toc a{text-decoration:none;font-weight:600;font-size:14px;color:var(--ink)}
+  nav.toc a:hover{color:var(--terra)}
+  main{padding:34px 0 60px}
+  section{margin:0 0 44px}
+  section > h2{font-size:27px;letter-spacing:-.01em}
+  .lede{color:var(--muted);max-width:80ch}
+  .grid{display:grid;gap:16px}
+  .cards4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .cards3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .box .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .box .value{font-size:19px;font-weight:700;margin-bottom:4px}
+  .box .sub{font-size:14px;color:var(--muted)}
+  .callout{background:var(--deep-soft);border-left:5px solid var(--deep);
+           border-radius:10px;padding:16px 20px;margin:18px 0}
+  .callout.warn{background:var(--amber-soft);border-color:var(--amber)}
+  .callout.terra{background:var(--terra-soft);border-color:var(--terra)}
+  .callout h3{margin:0 0 6px;font-size:18px}
+  .callout p{margin:.35em 0}
+  #map{height:470px;border-radius:var(--radius);border:1px solid var(--line);z-index:1}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  table{width:100%;border-collapse:collapse;background:var(--paper);
+        border-radius:var(--radius);overflow:hidden;font-size:14.5px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef3f6;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+  tbody tr:hover{background:#f9fbfc}
+  .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+  .pill.near{background:#e3f3ee;color:#0d5c49}
+  .pill.mid{background:#fdf3dd;color:#7a5200}
+  .pill.far{background:#f3e3e3;color:#7a2f2f}
+  .dest{display:grid;grid-template-columns:320px 1fr;gap:0;
+        background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+        overflow:hidden;margin-bottom:22px}
+  .dest .photo{min-height:260px}
+  .dest .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .nophoto{background:linear-gradient(150deg,#143d59,#b4552d);color:#fff;display:flex;
+           align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:600;min-height:260px}
+  .dest .body{padding:20px 24px}
+  .dest h3{font-size:23px;margin-bottom:0}
+  .dest .where{color:var(--muted);font-size:14px;margin-bottom:10px}
+  .dest .why{margin:.2em 0 .8em}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+  .fact{font-size:12.5px;background:#f1f5f8;border-radius:999px;padding:4px 10px;color:#34424f}
+  .fact b{color:var(--ink)}
+  .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;font-size:14.5px}
+  .cols h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+  ol.it{margin:0;padding-left:22px}
+  ol.it li{margin-bottom:5px}
+  ul.plain{margin:0;padding-left:18px}
+  ul.plain li{margin-bottom:3px}
+  .footnote{font-size:13.5px;color:var(--muted)}
+  ol.steps{padding-left:20px}
+  ol.steps li{margin-bottom:8px}
+  .links{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+  @media(max-width:760px){
+    .dest{grid-template-columns:1fr}
+    .dest .photo{min-height:200px}
+    .dest .photo img{min-height:200px}
+    .cols{grid-template-columns:1fr}
+    header.hero{padding:40px 0 30px}
+  }
+  @media print{ nav.toc{display:none} body{background:#fff} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>After Mexico — where next?</h1>
+    <p>A few warm days for Harley and Barbara at the end of the family trip. Direct flights from Toronto, three or four nights, and a bit of everything: art, food, culture and rest.</p>
+    <p style="opacity:.7;font-size:14px">Early March 2027 · dates flexible while the first trip locks in</p>
+    <div class="chips">
+      <span class="chip">3–4 nights</span>
+      <span class="chip">Direct from Toronto</span>
+      <span class="chip">Warm city or beach</span>
+      <span class="chip">$$$ – $$$$ hotels</span>
+      <span class="chip">Art · Food · Culture · Rest</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#brief">The brief</a>
+    <a href="#map-section">Map</a>
+    <a href="#compare">Compare</a>
+    <a href="#options-list">The options</a>
+    <a href="#longer">Longer flights</a>
+    <a href="#next">Next steps</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="brief">
+    <h2>The brief</h2>
+    <p class="lede">We are looking for a place to land for three or four nights after the family trip wraps. Barbara flies nonstop from Toronto; Harley joins from wherever the family trip ends. Everything below is a nonstop from Toronto and warm in early March.</p>
+    <div class="grid cards4">
+      <div class="box"><div class="label">Art</div><div class="value">Modern &amp; contemporary</div><div class="sub">Museums, galleries, and a scene worth wandering.</div></div>
+      <div class="box"><div class="label">Food</div><div class="value">World-class</div><div class="sub">Tasting menus, neighbourhood classics, long lunches.</div></div>
+      <div class="box"><div class="label">Rest</div><div class="value">Slow days</div><div class="sub">Beach, spa, pool, or a quiet park — room to do nothing.</div></div>
+      <div class="box"><div class="label">Culture</div><div class="value">Local, not touristy</div><div class="sub">History, music, markets and the city's own rhythm.</div></div>
+    </div>
+    <div class="callout">
+      <h3>How to read the list</h3>
+      <p>The options are ordered by <strong>flight time from Toronto</strong> — the thing that matters most to Barbara's trip. Every one is also easy to reach from Cancún, where the family trip is likely to end. A couple of longer-flight cities (Madrid, Lisbon) are noted at the bottom for comparison; they are close to Los Angeles in flight time, but much longer from Cancún.</p>
+    </div>
+  </section>
+
+  <section id="map-section">
+    <h2>Map</h2>
+    <p class="lede">Toronto to the shortlist. Colour shows the nonstop flight time from Toronto.</p>
+    <div id="map"></div>
+    <div class="legend">
+      <span><span class="dot" style="background:#0d5c49"></span>Under 4 hours</span>
+      <span><span class="dot" style="background:#b07a00"></span>4–5.5 hours</span>
+      <span><span class="dot" style="background:#8a2f2f"></span>Over 5.5 hours</span>
+      <span><span class="dot" style="background:#143d59"></span>Toronto (YYZ)</span>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>Compare</h2>
+    <p class="lede">Sorted by nonstop flight time from Toronto. Click a column heading to re-sort.</p>
+    <div style="overflow-x:auto">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th data-num="yyz">Flight from YYZ</th>
+          <th>Airlines</th>
+          <th>From Cancún</th>
+          <th>Early March</th>
+          <th>Best for</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <p class="footnote" style="margin-top:10px">Flight times are typical scheduled times; confirm exact days and times for your dates. "From Cancún" is the quickest sensible routing, usually nonstop where one exists.</p>
+  </section>
+
+  <section id="options-list">
+    <h2>The options</h2>
+    <p class="lede">Seven shortlist picks, ordered by flight time from Toronto. Each has a four-night shape you can lengthen or shorten.</p>
+    <div id="destinations"></div>
+  </section>
+
+  <section id="longer">
+    <h2>Longer flights — worth a look later</h2>
+    <div class="callout warn">
+      <h3>Madrid and Lisbon are close to LA in the air — but not from Cancún</h3>
+      <p>Toronto to Madrid is about 7h40 nonstop (Air Canada, Iberia); Toronto to Lisbon is about 7h30. That is only about two hours more than Los Angeles. But from Cancún both are long connecting trips (10–12 hours or more), and early March there is 15–19°C — warm-ish, not warm. Good cities for another trip.</p>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2>Next steps</h2>
+    <ol class="steps">
+      <li><strong>Pick a favourite or two.</strong> The shortlist is broad on purpose; the next cut can follow whichever direction sounds right.</li>
+      <li><strong>Lock the dates.</strong> The trip starts the day after the family trip ends, which is still flexible. Once we have dates, the flights and hotels can be checked.</li>
+      <li><strong>Live pricing.</strong> Rough hotel and dining ranges are below. When the shortlist is narrower, we can get live rates for the exact dates.</li>
+    </ol>
+    <p class="footnote">This page is self-contained apart from the map tiles and the destination photos, which need an internet connection to load.</p>
+  </section>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const dests = [
+  {
+    id:1, city:"New Orleans", country:"Louisiana, USA", code:"MSY", vibe:"Music · food · culture",
+    yyz:195, yyzAirlines:"Air Canada, 2–3 weekly",
+    cun:"~2h10 direct (Southwest, Breeze — a few days a week)",
+    weather:"~23°C, mild and sunny",
+    bestFor:"Food, music, history",
+    why:"The shortest hop from Toronto and one of the most distinctive cities in North America: Creole and Cajun cooking, live jazz every night, and a walkable French Quarter. Smaller on modern art than the others, but big on character.",
+    itinerary:[
+      "Arrive, settle into the French Quarter or Garden District. Courtyard drink, then dinner at Commander's Palace.",
+      "Walk the Quarter — Jackson Square, Royal Street, the river. Lunch at Central Grocery. Dinner at Emeril's.",
+      "City Park and NOMA in the morning. Afternoon at the Ogden Museum. Jazz on Frenchmen Street in the evening.",
+      "Slow morning, then a streetcar ride and a long lunch. Dinner at St. Germain.",
+      "Depart."
+    ],
+    stay3:"Windsor Court · Hotel Peter and Paul · The Eliza Jane",
+    stay4:"Four Seasons New Orleans · The Pontchartrain",
+    eat:"Commander's Palace · Emeril's · St. Germain · Central Grocery",
+    art:"NOMA · Ogden Museum of Southern Art · Contemporary Arts Center",
+    relax:"Courtyards, Audubon Park, riverfront walks",
+    culture:"French Quarter · jazz clubs · streetcar lines",
+    link:"https://www.neworleans.com/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/New_Orleans_from_the_Air_September_2019_-_Central_Business_District_Skyline_%28cropped%29.jpg/960px-New_Orleans_from_the_Air_September_2019_-_Central_Business_District_Skyline_%28cropped%29.jpg",
+    lat:29.9511, lng:-90.0715
+  },
+  {
+    id:2, city:"Miami", country:"Florida, USA", code:"MIA", vibe:"Beach · art · Latin culture",
+    yyz:200, yyzAirlines:"Air Canada, American — several daily",
+    cun:"~1h40 direct, several daily",
+    weather:"~26°C, beach weather",
+    bestFor:"Beach and contemporary art",
+    why:"The beach-warm option with a genuinely serious art scene. South Beach gives you the sand and the Art Deco; the Design District and Allapattah give you the museums; Little Havana gives you the culture. The shortest flight from Toronto that still feels like a proper holiday.",
+    itinerary:[
+      "Arrive in South Beach, settle in, walk Ocean Drive at sunset. Dinner at Joe's Stone Crab.",
+      "Morning on the beach. Afternoon at Pérez Art Museum Miami and ICA Miami. Dinner at L'Atelier de Joël Robuchon.",
+      "Rubell Museum and Wynwood Walls. Long lunch, then spa. Dinner at The Surf Club Restaurant.",
+      "Little Havana for culture and food, then Vizcaya Museum and Gardens. Dinner at Tambourine Room.",
+      "Depart."
+    ],
+    stay3:"1 Hotel South Beach · Miami Beach EDITION",
+    stay4:"The Setai · Four Seasons at The Surf Club · St. Regis Bal Harbour",
+    eat:"L'Atelier de Joël Robuchon · The Surf Club · Joe's Stone Crab · Tambourine Room",
+    art:"Pérez Art Museum Miami · ICA Miami · Rubell Museum · The Bass · Wynwood Walls",
+    relax:"South Beach · hotel spas · pool days",
+    culture:"Little Havana · Art Deco Historic District · Vizcaya",
+    link:"https://www.miamiandbeaches.com/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ocean_drive_day_2009j.JPG/960px-Ocean_drive_day_2009j.JPG",
+    lat:25.7617, lng:-80.1918
+  },
+  {
+    id:3, city:"San Juan", country:"Puerto Rico", code:"SJU", vibe:"Caribbean beach · old city",
+    yyz:280, yyzAirlines:"Air Canada, WestJet — about 5 weekly",
+    cun:"No direct — connect via Miami or Panama City, roughly 5–7h",
+    weather:"~28–29°C, warm sea",
+    bestFor:"Caribbean warmth and Old San Juan",
+    why:"A proper Caribbean island with a historic walled city, serious beaches, and a growing food scene. The museums are smaller than Mexico City's or Miami's, but the mix of old-town culture, music and water is strong. Worth knowing: there is no direct from Cancún, so Harley's travel is a connection.",
+    itinerary:[
+      "Arrive, settle in Condado or Old San Juan. Sunset walk by the water. Dinner at Marmalade.",
+      "Old San Juan: El Morro, Castillo San Cristóbal and the cobblestone streets. Lunch at Verde Mesa. Dinner at 1919.",
+      "Museo de Arte Contemporáneo and Museo de Arte de Puerto Rico in Santurce. Afternoon beach. Dinner at Orujo.",
+      "Beach day in Condado or Isla Verde, or a day trip to El Yunque. Spa. Dinner at Cocina al Fondo.",
+      "Depart."
+    ],
+    stay3:"Condado Vanderbilt · Hotel El Convento · Caribe Hilton",
+    stay4:"Dorado Beach, a Ritz-Carlton Reserve · St. Regis Bahia Beach · Fairmont El San Juan",
+    eat:"Marmalade · Orujo · 1919 · Verde Mesa · Cocina al Fondo",
+    art:"Museo de Arte Contemporáneo (MAC) · Museo de Arte de Puerto Rico (MAPR) · Santurce galleries",
+    relax:"Condado and Isla Verde beaches · hotel spas",
+    culture:"Old San Juan · El Morro · La Fortaleza",
+    link:"https://www.discoverpuertorico.com/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/2013_Old_San_Juan_01.JPG/960px-2013_Old_San_Juan_01.JPG",
+    lat:18.4655, lng:-66.1057
+  },
+  {
+    id:4, city:"Mexico City", country:"Mexico", code:"MEX", vibe:"City · art · food",
+    yyz:300, yyzAirlines:"Air Canada, Aeroméxico, Flair — several daily",
+    cun:"~2h20 direct, many daily",
+    weather:"24–26°C days, cool nights",
+    bestFor:"Art, food and culture",
+    why:"The deepest art and food city on the list: world-class contemporary museums, two of the World's 50 Best restaurants, and layer on layer of local culture. It is a city, not a beach, so the rest comes from a good hotel, long lunches and Chapultepec's parks.",
+    itinerary:[
+      "Arrive, check in to Polanco or Roma. Lunch at Contramar. Walk Chapultepec. Dinner at Quintonil.",
+      "Art day in Polanco: Museo Tamayo, Museo Jumex, Museo Soumaya, then the Museo Nacional de Antropología. Dinner at Pujol.",
+      "Casa Luis Barragán (book ahead), MUAC, then Coyoacán and the Frida Kahlo Museum. Dinner at Lorea.",
+      "Day trip to Teotihuacán or Xochimilco. Afternoon at the hotel spa. Dinner at Máximo Bistrot.",
+      "Depart."
+    ],
+    stay3:"Las Alcobas · Casa Polanco · Casona Roma Norte · Mondrian Condesa",
+    stay4:"Four Seasons Mexico City",
+    eat:"Quintonil · Pujol · Contramar · Lorea · Máximo Bistrot",
+    art:"Museo Tamayo · Museo Jumex · MUAC · Museo Soumaya · Kurimanzutto",
+    relax:"Chapultepec park · hotel spas · Coyoacán cafés",
+    culture:"Frida Kahlo Museum · Zócalo · Teotihuacán",
+    link:"https://www.cdmx.gob.mx/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Sobrevuelos_CDMX_HJ2A4913_%2825514321687%29_%28cropped%29.jpg/960px-Sobrevuelos_CDMX_HJ2A4913_%2825514321687%29_%28cropped%29.jpg",
+    lat:19.4326, lng:-99.1332
+  },
+  {
+    id:5, city:"Cartagena", country:"Colombia", code:"CTG", vibe:"Walled city · Caribbean",
+    yyz:315, yyzAirlines:"Air Canada Rouge, Tue/Sat (seasonal, to 13 Mar 2027)",
+    cun:"No direct — fastest about 6h with one connection",
+    weather:"~30°C, tropical",
+    bestFor:"Colonial streets and Caribbean water",
+    why:"A beautifully preserved walled city on the Caribbean, with colour, music, good restaurants and island beaches a boat ride away. The catch is timing: the Toronto nonstop is seasonal and only two days a week, ending 13 March 2027, and Harley's hop from Cancún is a connection.",
+    itinerary:[
+      "Arrive in the walled city. Sunset on the wall. Dinner at Carmen.",
+      "Walled city walk and San Felipe fort, then Getsemaní street art. Lunch in town. Dinner at Celele.",
+      "Day trip to the Rosario Islands for beach and water. Dinner back in town.",
+      "Museo de Arte Moderno and a long café afternoon. Dinner at La Cevichería.",
+      "Depart."
+    ],
+    stay3:"Casa San Agustín · Hotel Charleston Santa Teresa · Sofitel Legend Santa Clara",
+    stay4:"Casa Pestagua · Sofitel Legend Santa Clara",
+    eat:"Carmen · Celele · La Cevichería",
+    art:"Museo de Arte Moderno · Getsemaní murals · galleries in the old town",
+    relax:"Rosario Islands · rooftop pools · old-town plazas",
+    culture:"Walled city · San Felipe fort · Getsemaní",
+    link:"https://www.colombia.travel/en/cartagena",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/960px-Museo_Naval_del_Caribe.JPG",
+    lat:10.3910, lng:-75.4794
+  },
+  {
+    id:6, city:"Los Angeles", country:"California, USA", code:"LAX", vibe:"Food · art · beach",
+    yyz:335, yyzAirlines:"Air Canada, Porter — several daily",
+    cun:"~4h45 direct",
+    weather:"~21–22°C, sunny",
+    bestFor:"Fine dining and museums",
+    why:"The best restaurant city of the group — several three-Michelin-star rooms — with major modern and contemporary museums and proper beach days. It is spread out, so pick the neighbourhood you want and plan around it.",
+    itinerary:[
+      "Arrive in Beverly Hills or West Hollywood. Sunset in Santa Monica. Dinner at Mélisse or Kato.",
+      "Downtown art day: The Broad, MOCA and LACMA's new Geffen Galleries. Lunch at Grand Central Market. Dinner at Somni or Providence.",
+      "Getty Center in the morning; Hammer Museum in the afternoon. Dinner in Beverly Hills.",
+      "Beach day in Santa Monica and Venice. Dinner at Hayato or n/naka.",
+      "Depart."
+    ],
+    stay3:"The Maybourne Beverly Hills · Waldorf Astoria Beverly Hills · Shutters on the Beach · Casa del Mar",
+    stay4:"The Beverly Hills Hotel · The Peninsula Beverly Hills · Hotel Bel-Air",
+    eat:"Somni · Providence · Hayato · Kato · Mélisse · n/naka",
+    art:"The Broad · MOCA · LACMA · Getty Center · Hammer Museum",
+    relax:"Santa Monica and Venice beaches · hotel spas",
+    culture:"Hollywood · Downtown LA · Getty Center",
+    link:"https://www.discoverlosangeles.com/",
+    img:"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Hollywood_sign_%288485145044%29.jpg/960px-Hollywood_sign_%288485145044%29.jpg",
+    lat:34.0522, lng:-118.2437
+  },
+  {
+    id:7, city:"Panama City", country:"Panama", code:"PTY", vibe:"Tropical city · canal",
+    yyz:345, yyzAirlines:"Copa Airlines — about 10 weekly",
+    cun:"~2h45 direct, daily (Copa)",
+    weather:"~30°C, tropical",
+    bestFor:"Tropical warmth and the canal",
+    why:"A warm, modern city with a beautifully restored old town, a Frank Gehry-designed museum and the canal on its doorstep. The easiest Caribbean-side trip for Harley thanks to Copa's daily nonstop from Cancún. The food scene is smaller than the others, so it is more about warmth, culture and ease.",
+    itinerary:[
+      "Arrive in Casco Viejo. Rooftop sunset. Dinner in the old town.",
+      "Biomuseo and the Amador Causeway. Lunch by the water. Dinner back in Casco Viejo.",
+      "Panama Canal at the Miraflores locks. Afternoon in the Casco Viejo galleries.",
+      "Day trip to the San Blas Islands or the Gamboa rainforest. Spa afternoon. Dinner.",
+      "Depart."
+    ],
+    stay3:"Hotel La Compañía · Sofitel Legend Casco Viejo",
+    stay4:"Waldorf Astoria Panama · JW Marriott Panama",
+    eat:"Casco Viejo restaurants · market lunches · rooftop dining",
+    art:"Biomuseo · Museo de Arte Contemporáneo (MAC Panamá) · Casco Viejo galleries",
+    relax:"Amador Causeway · hotel pools · San Blas day trip",
+    culture:"Casco Viejo · Panama Canal · San Blas Islands",
+    link:"https://www.visitpanama.com/",
+    img:null,
+    lat:8.9824, lng:-79.5199
+  }
+];
+
+const fmt = m => Math.floor(m/60)+"h"+String(m%60).padStart(2,'0');
+const pillClass = m => m<=240 ? 'near' : (m<=330 ? 'mid' : 'far');
+
+function rowHTML(d){
+  return `<tr>
+    <td><strong>${d.city}</strong><br><span class="footnote">${d.country}</span></td>
+    <td><span class="pill ${pillClass(d.yyz)}">${fmt(d.yyz)}</span> <span class="footnote">${d.code}</span></td>
+    <td>${d.yyzAirlines}</td>
+    <td>${d.cun}</td>
+    <td>${d.weather}</td>
+    <td>${d.bestFor}</td>
+  </tr>`;
+}
+const tbody = document.querySelector('#tbl tbody');
+let sortKey='yyz', sortDir=1;
+function renderTable(){
+  const rows = dests.slice().sort((a,b)=>sortDir*(a[sortKey]-b[sortKey]));
+  tbody.innerHTML = rows.map(rowHTML).join('');
+}
+renderTable();
+document.querySelectorAll('#tbl th').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const key = th.dataset.num;
+    if(!key) return;
+    sortDir = (sortKey===key) ? -sortDir : 1;
+    sortKey = key;
+    renderTable();
+  });
+});
+
+function destHTML(d){
+  return `<article class="dest" id="dest-${d.id}">
+    <div class="photo">${d.img ? `<img src="${d.img}" alt="${d.city}" loading="lazy">` : `<div class="nophoto">${d.city}<br><span style="font-weight:400;font-size:14px">${d.vibe}</span></div>`}</div>
+    <div class="body">
+      <h3>${d.city}</h3>
+      <div class="where">${d.country} · ${d.vibe}</div>
+      <div class="facts">
+        <span class="fact"><b>${fmt(d.yyz)}</b> from Toronto</span>
+        <span class="fact">${d.weather}</span>
+        <span class="fact">${d.code}</span>
+      </div>
+      <p class="why">${d.why}</p>
+      <div class="cols">
+        <div>
+          <h4>Four-night shape</h4>
+          <ol class="it">${d.itinerary.map(x=>`<li>${x}</li>`).join('')}</ol>
+        </div>
+        <div>
+          <h4>Stay</h4>
+          <p style="margin:0 0 6px"><strong>$$$</strong> ${d.stay3}</p>
+          <p style="margin:0 0 6px"><strong>$$$$</strong> ${d.stay4}</p>
+          <h4>Eat</h4>
+          <p style="margin:0 0 6px">${d.eat}</p>
+          <h4>Art</h4>
+          <p style="margin:0 0 6px">${d.art}</p>
+          <div class="links">
+            <a href="${d.link}" target="_blank" rel="noopener">Tourism site →</a>
+            <a href="https://www.google.com/maps/search/${encodeURIComponent(d.city)}" target="_blank" rel="noopener">Google Maps →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+document.querySelector('#destinations').innerHTML = dests.slice().sort((a,b)=>a.yyz-b.yyz).map(destHTML).join('');
+
+// map
+const map = L.map('map').setView([30,-85], 4);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:19, attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+const color = m => m<=240 ? '#0d5c49' : (m<=330 ? '#b07a00' : '#8a2f2f');
+const pts = [];
+dests.forEach(d=>{
+  pts.push([d.lat,d.lng]);
+  L.circleMarker([d.lat,d.lng],{radius:9,color:'#fff',weight:2,fillColor:color(d.yyz),fillOpacity:1})
+    .addTo(map)
+    .bindPopup(`<strong>${d.city}</strong><br>${d.country}<br>${fmt(d.yyz)} from Toronto`);
+});
+pts.push([43.6777,-79.6248]);
+L.circleMarker([43.6777,-79.6248],{radius:7,color:'#143d59',weight:2,fillColor:'#143d59',fillOpacity:1})
+  .addTo(map).bindPopup('<strong>Toronto (YYZ)</strong>');
+map.fitBounds(pts,{padding:[30,30]});
+</script>
+</body>
+</html>
