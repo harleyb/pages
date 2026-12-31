@@ -98,7 +98,7 @@
 <header class="hero">
   <div class="wrap">
     <h1>After Mexico — where next?</h1>
-    <p>A few warm days for Harley and Barbara at the end of the family trip. Direct flights from Toronto, three or four nights, and a bit of everything: art, food, culture and rest.</p>
+    <p>A few warm days for Harley and Barbara, right after the family trip. Direct flights from Toronto, three or four nights, and a bit of everything: art, food, culture and rest.</p>
     <p style="opacity:.7;font-size:14px">Early March 2027 · dates flexible while the first trip locks in</p>
     <div class="chips">
       <span class="chip">3–4 nights</span>
@@ -116,7 +116,6 @@
     <a href="#map-section">Map</a>
     <a href="#compare">Compare</a>
     <a href="#options-list">The options</a>
-    <a href="#longer">Longer flights</a>
     <a href="#next">Next steps</a>
   </div>
 </nav>
@@ -125,7 +124,7 @@
 
   <section id="brief">
     <h2>The brief</h2>
-    <p class="lede">We are looking for a place to land for three or four nights after the family trip wraps. Barbara flies nonstop from Toronto; Harley joins from wherever the family trip ends. Everything below is a nonstop from Toronto and warm in early March.</p>
+    <p class="lede">We are looking for a place to land for three or four nights right after the family trip. Every option below is a nonstop from Toronto and warm in early March.</p>
     <div class="grid cards4">
       <div class="box"><div class="label">Art</div><div class="value">Modern &amp; contemporary</div><div class="sub">Museums, galleries, and a scene worth wandering.</div></div>
       <div class="box"><div class="label">Food</div><div class="value">World-class</div><div class="sub">Tasting menus, neighbourhood classics, long lunches.</div></div>
@@ -134,7 +133,7 @@
     </div>
     <div class="callout">
       <h3>How to read the list</h3>
-      <p>The options are ordered by <strong>flight time from Toronto</strong> — the thing that matters most to Barbara's trip. Every one is also easy to reach from Cancún, where the family trip is likely to end. A couple of longer-flight cities (Madrid, Lisbon) are noted at the bottom for comparison; they are close to Los Angeles in flight time, but much longer from Cancún.</p>
+      <p>The options are ordered by <strong>flight time from Toronto</strong> — the thing that matters most for the trip. Each is a nonstop from Toronto, warm in early March, and has enough art, food, culture and rest for a few slow days.</p>
     </div>
   </section>
 
@@ -160,7 +159,6 @@
           <th>Destination</th>
           <th data-num="yyz">Flight from YYZ</th>
           <th>Airlines</th>
-          <th>From Cancún</th>
           <th>Early March</th>
           <th>Best for</th>
         </tr>
@@ -168,7 +166,7 @@
       <tbody></tbody>
     </table>
     </div>
-    <p class="footnote" style="margin-top:10px">Flight times are typical scheduled times; confirm exact days and times for your dates. "From Cancún" is the quickest sensible routing, usually nonstop where one exists.</p>
+    <p class="footnote" style="margin-top:10px">Flight times are typical scheduled times; confirm exact days and times for your dates.</p>
   </section>
 
   <section id="options-list">
@@ -177,19 +175,11 @@
     <div id="destinations"></div>
   </section>
 
-  <section id="longer">
-    <h2>Longer flights — worth a look later</h2>
-    <div class="callout warn">
-      <h3>Madrid and Lisbon are close to LA in the air — but not from Cancún</h3>
-      <p>Toronto to Madrid is about 7h40 nonstop (Air Canada, Iberia); Toronto to Lisbon is about 7h30. That is only about two hours more than Los Angeles. But from Cancún both are long connecting trips (10–12 hours or more), and early March there is 15–19°C — warm-ish, not warm. Good cities for another trip.</p>
-    </div>
-  </section>
-
   <section id="next">
     <h2>Next steps</h2>
     <ol class="steps">
       <li><strong>Pick a favourite or two.</strong> The shortlist is broad on purpose; the next cut can follow whichever direction sounds right.</li>
-      <li><strong>Lock the dates.</strong> The trip starts the day after the family trip ends, which is still flexible. Once we have dates, the flights and hotels can be checked.</li>
+      <li><strong>Lock the dates.</strong> The trip starts right after the family trip, which is still flexible. Once we have dates, the flights and hotels can be checked.</li>
       <li><strong>Live pricing.</strong> Rough hotel and dining ranges are below. When the shortlist is narrower, we can get live rates for the exact dates.</li>
     </ol>
     <p class="footnote">This page is self-contained apart from the map tiles and the destination photos, which need an internet connection to load.</p>
@@ -203,7 +193,6 @@ const dests = [
   {
     id:1, city:"New Orleans", country:"Louisiana, USA", code:"MSY", vibe:"Music · food · culture",
     yyz:195, yyzAirlines:"Air Canada, 2–3 weekly",
-    cun:"~2h10 direct (Southwest, Breeze — a few days a week)",
     weather:"~23°C, mild and sunny",
     bestFor:"Food, music, history",
     why:"The shortest hop from Toronto and one of the most distinctive cities in North America: Creole and Cajun cooking, live jazz every night, and a walkable French Quarter. Smaller on modern art than the others, but big on character.",
@@ -227,7 +216,6 @@ const dests = [
   {
     id:2, city:"Miami", country:"Florida, USA", code:"MIA", vibe:"Beach · art · Latin culture",
     yyz:200, yyzAirlines:"Air Canada, American — several daily",
-    cun:"~1h40 direct, several daily",
     weather:"~26°C, beach weather",
     bestFor:"Beach and contemporary art",
     why:"The beach-warm option with a genuinely serious art scene. South Beach gives you the sand and the Art Deco; the Design District and Allapattah give you the museums; Little Havana gives you the culture. The shortest flight from Toronto that still feels like a proper holiday.",
@@ -251,10 +239,9 @@ const dests = [
   {
     id:3, city:"San Juan", country:"Puerto Rico", code:"SJU", vibe:"Caribbean beach · old city",
     yyz:280, yyzAirlines:"Air Canada, WestJet — about 5 weekly",
-    cun:"No direct — connect via Miami or Panama City, roughly 5–7h",
     weather:"~28–29°C, warm sea",
     bestFor:"Caribbean warmth and Old San Juan",
-    why:"A proper Caribbean island with a historic walled city, serious beaches, and a growing food scene. The museums are smaller than Mexico City's or Miami's, but the mix of old-town culture, music and water is strong. Worth knowing: there is no direct from Cancún, so Harley's travel is a connection.",
+    why:"A proper Caribbean island with a historic walled city, serious beaches, and a growing food scene. The museums are smaller than Mexico City's or Miami's, but the mix of old-town culture, music and water is strong. ",
     itinerary:[
       "Arrive, settle in Condado or Old San Juan. Sunset walk by the water. Dinner at Marmalade.",
       "Old San Juan: El Morro, Castillo San Cristóbal and the cobblestone streets. Lunch at Verde Mesa. Dinner at 1919.",
@@ -275,7 +262,6 @@ const dests = [
   {
     id:4, city:"Mexico City", country:"Mexico", code:"MEX", vibe:"City · art · food",
     yyz:300, yyzAirlines:"Air Canada, Aeroméxico, Flair — several daily",
-    cun:"~2h20 direct, many daily",
     weather:"24–26°C days, cool nights",
     bestFor:"Art, food and culture",
     why:"The deepest art and food city on the list: world-class contemporary museums, two of the World's 50 Best restaurants, and layer on layer of local culture. It is a city, not a beach, so the rest comes from a good hotel, long lunches and Chapultepec's parks.",
@@ -299,10 +285,9 @@ const dests = [
   {
     id:5, city:"Cartagena", country:"Colombia", code:"CTG", vibe:"Walled city · Caribbean",
     yyz:315, yyzAirlines:"Air Canada Rouge, Tue/Sat (seasonal, to 13 Mar 2027)",
-    cun:"No direct — fastest about 6h with one connection",
     weather:"~30°C, tropical",
     bestFor:"Colonial streets and Caribbean water",
-    why:"A beautifully preserved walled city on the Caribbean, with colour, music, good restaurants and island beaches a boat ride away. The catch is timing: the Toronto nonstop is seasonal and only two days a week, ending 13 March 2027, and Harley's hop from Cancún is a connection.",
+    why:"A beautifully preserved walled city on the Caribbean, with colour, music, good restaurants and island beaches a boat ride away. The catch is timing: the Toronto nonstop is seasonal and only two days a week, ending 13 March 2027.",
     itinerary:[
       "Arrive in the walled city. Sunset on the wall. Dinner at Carmen.",
       "Walled city walk and San Felipe fort, then Getsemaní street art. Lunch in town. Dinner at Celele.",
@@ -323,7 +308,6 @@ const dests = [
   {
     id:6, city:"Los Angeles", country:"California, USA", code:"LAX", vibe:"Food · art · beach",
     yyz:335, yyzAirlines:"Air Canada, Porter — several daily",
-    cun:"~4h45 direct",
     weather:"~21–22°C, sunny",
     bestFor:"Fine dining and museums",
     why:"The best restaurant city of the group — several three-Michelin-star rooms — with major modern and contemporary museums and proper beach days. It is spread out, so pick the neighbourhood you want and plan around it.",
@@ -347,10 +331,9 @@ const dests = [
   {
     id:7, city:"Panama City", country:"Panama", code:"PTY", vibe:"Tropical city · canal",
     yyz:345, yyzAirlines:"Copa Airlines — about 10 weekly",
-    cun:"~2h45 direct, daily (Copa)",
     weather:"~30°C, tropical",
     bestFor:"Tropical warmth and the canal",
-    why:"A warm, modern city with a beautifully restored old town, a Frank Gehry-designed museum and the canal on its doorstep. The easiest Caribbean-side trip for Harley thanks to Copa's daily nonstop from Cancún. The food scene is smaller than the others, so it is more about warmth, culture and ease.",
+    why:"A warm, modern city with a beautifully restored old town, a Frank Gehry-designed museum and the canal on its doorstep. The food scene is smaller than the others, so it is more about warmth, culture and ease.",
     itinerary:[
       "Arrive in Casco Viejo. Rooftop sunset. Dinner in the old town.",
       "Biomuseo and the Amador Causeway. Lunch by the water. Dinner back in Casco Viejo.",
@@ -378,7 +361,6 @@ function rowHTML(d){
     <td><strong>${d.city}</strong><br><span class="footnote">${d.country}</span></td>
     <td><span class="pill ${pillClass(d.yyz)}">${fmt(d.yyz)}</span> <span class="footnote">${d.code}</span></td>
     <td>${d.yyzAirlines}</td>
-    <td>${d.cun}</td>
     <td>${d.weather}</td>
     <td>${d.bestFor}</td>
   </tr>`;
